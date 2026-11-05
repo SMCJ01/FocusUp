@@ -1,7 +1,21 @@
 <resources>
     <string name="app_name">FocusUp</string>
 
+    <!-- Login -->
+    <string name="titulo_login">FocusUp</string>
+    <string name="subtitulo_login">Inicia sesión para continuar</string>
+    <string name="lbl_correo">Correo electrónico</string>
+    <string name="hint_correo">ejemplo@udh.edu.pe</string>
+    <string name="lbl_password">Contraseña</string>
+    <string name="hint_password">Ingresa tu contraseña</string>
+    <string name="cb_recordar">Recordar mis datos</string>
+    <string name="btn_ingresar">Ingresar</string>
+    <string name="btn_ir_registro">¿No tienes cuenta? Regístrate</string>
+    <string name="error_campo_vacio">Este campo es obligatorio</string>
+    <string name="msg_complete_campos">Completa todos los campos</string>
+
     <!-- Inicio -->
     <string name="titulo_inicio">Bienvenido a FocusUp</string>
+    <string name="saludo">Hola, %1$s</string>
     <string name="subtitulo_inicio">Organiza tu tiempo de estudio con la técnica Pomodoro</string>
 </resources>
