@@ -44,4 +44,11 @@
     <string name="titulo_inicio">Bienvenido a FocusUp</string>
     <string name="saludo">Hola, %1$s</string>
     <string name="subtitulo_inicio">Organiza tu tiempo de estudio con la técnica Pomodoro</string>
+    <string name="btn_mis_tareas">Mis tareas</string>
+
+    <!-- Lista de tareas -->
+    <string name="titulo_tareas">Mis tareas</string>
+    <string name="subtitulo_tareas">Toca una tarea para ver su detalle</string>
+    <string name="item_prioridad">Prioridad: %1$s</string>
+    <string name="item_pomodoros">%1$d pomodoros</string>
 </resources>

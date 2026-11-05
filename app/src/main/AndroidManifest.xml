@@ -28,6 +28,10 @@
             android:name=".controller.RegistroActivity"
             android:exported="false"
             android:parentActivityName=".controller.LoginActivity" />
+        <activity
+            android:name=".controller.TareasActivity"
+            android:exported="false"
+            android:parentActivityName=".controller.MainActivity" />
     </application>
 
 </manifest>
