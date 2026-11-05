@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">FocusUp</string>
+
+    <!-- Inicio -->
+    <string name="titulo_inicio">Bienvenido a FocusUp</string>
+    <string name="subtitulo_inicio">Organiza tu tiempo de estudio con la técnica Pomodoro</string>
+</resources>
