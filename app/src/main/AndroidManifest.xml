@@ -32,6 +32,10 @@
             android:name=".controller.TareasActivity"
             android:exported="false"
             android:parentActivityName=".controller.MainActivity" />
+        <activity
+            android:name=".controller.DetalleTareaActivity"
+            android:exported="false"
+            android:parentActivityName=".controller.TareasActivity" />
     </application>
 
 </manifest>

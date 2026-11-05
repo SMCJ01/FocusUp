@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/tvDetalleNombre"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:textColor="@color/rojo_oscuro"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        style="@style/EtiquetaDetalle"
+        android:text="@string/lbl_asignatura" />
+
+    <TextView
+        android:id="@+id/tvDetalleAsignatura"
+        style="@style/ValorDetalle" />
+
+    <TextView
+        style="@style/EtiquetaDetalle"
+        android:text="@string/lbl_prioridad" />
+
+    <TextView
+        android:id="@+id/tvDetallePrioridad"
+        style="@style/ValorDetalle" />
+
+    <TextView
+        style="@style/EtiquetaDetalle"
+        android:text="@string/lbl_pomodoros" />
+
+    <TextView
+        android:id="@+id/tvDetallePomodoros"
+        style="@style/ValorDetalle" />
+
+    <TextView
+        style="@style/EtiquetaDetalle"
+        android:text="@string/lbl_fecha_limite" />
+
+    <TextView
+        android:id="@+id/tvDetalleFecha"
+        style="@style/ValorDetalle" />
+
+    <TextView
+        style="@style/EtiquetaDetalle"
+        android:text="@string/lbl_descripcion" />
+
+    <TextView
+        android:id="@+id/tvDetalleDescripcion"
+        style="@style/ValorDetalle" />
+
+    <Button
+        android:id="@+id/btnVolver"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="@string/btn_volver" />
+
+</LinearLayout>

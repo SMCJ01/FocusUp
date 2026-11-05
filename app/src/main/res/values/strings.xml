@@ -51,4 +51,13 @@
     <string name="subtitulo_tareas">Toca una tarea para ver su detalle</string>
     <string name="item_prioridad">Prioridad: %1$s</string>
     <string name="item_pomodoros">%1$d pomodoros</string>
+
+    <!-- Detalle -->
+    <string name="titulo_detalle">Detalle de la tarea</string>
+    <string name="lbl_asignatura">Asignatura</string>
+    <string name="lbl_prioridad">Prioridad</string>
+    <string name="lbl_pomodoros">Pomodoros estimados</string>
+    <string name="lbl_fecha_limite">Fecha límite</string>
+    <string name="lbl_descripcion">Descripción</string>
+    <string name="btn_volver">Volver a la lista</string>
 </resources>

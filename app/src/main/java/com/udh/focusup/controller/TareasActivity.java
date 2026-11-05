@@ -1,7 +1,7 @@
 package com.udh.focusup.controller;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -32,8 +32,17 @@ public class TareasActivity extends AppCompatActivity {
         // datos de ejemplo que vienen del model
         listaTareas = DatosEjemplo.getTareas();
 
-        adapter = new TareaAdapter(listaTareas, tarea ->
-                Toast.makeText(this, tarea.getNombre(), Toast.LENGTH_SHORT).show());
+        // al tocar una tarea abrimos el detalle y le mandamos los datos
+        adapter = new TareaAdapter(listaTareas, tarea -> {
+            Intent intent = new Intent(TareasActivity.this, DetalleTareaActivity.class);
+            intent.putExtra("nombre", tarea.getNombre());
+            intent.putExtra("asignatura", tarea.getAsignatura());
+            intent.putExtra("prioridad", tarea.getPrioridad());
+            intent.putExtra("pomodoros", tarea.getPomodoros());
+            intent.putExtra("fecha", tarea.getFechaLimite());
+            intent.putExtra("descripcion", tarea.getDescripcion());
+            startActivity(intent);
+        });
 
         rvTareas.setLayoutManager(new LinearLayoutManager(this));
         rvTareas.setAdapter(adapter);
