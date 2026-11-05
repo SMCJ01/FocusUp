@@ -56,7 +56,7 @@
     <string name="titulo_tareas">Mis tareas</string>
     <string name="subtitulo_tareas">Toca una tarea para ver su detalle</string>
     <string name="item_prioridad">Prioridad: %1$s</string>
-    <string name="item_pomodoros">%1$d pomodoros</string>
+    <string name="item_pomodoros">Pomodoros: %1$d</string>
 
     <!-- Detalle -->
     <string name="titulo_detalle">Detalle de la tarea</string>
