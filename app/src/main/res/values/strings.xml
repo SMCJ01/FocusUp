@@ -14,6 +14,32 @@
     <string name="error_campo_vacio">Este campo es obligatorio</string>
     <string name="msg_complete_campos">Completa todos los campos</string>
 
+    <!-- Registro -->
+    <string name="titulo_registro">Crear cuenta</string>
+    <string name="lbl_nombre">Nombre completo</string>
+    <string name="hint_nombre">Ej. Juan Pérez</string>
+    <string name="lbl_carrera">Carrera</string>
+    <string name="lbl_turno">Turno de estudio</string>
+    <string name="rb_manana">Mañana</string>
+    <string name="rb_tarde">Tarde</string>
+    <string name="rb_noche">Noche</string>
+    <string name="cb_terminos">Acepto los términos y condiciones</string>
+    <string name="btn_registrar">Registrarme</string>
+    <string name="msg_elija_carrera">Selecciona una carrera</string>
+    <string name="msg_elija_turno">Selecciona un turno</string>
+    <string name="msg_acepte_terminos">Debes aceptar los términos</string>
+    <string name="msg_registro_ok">Cuenta creada para %1$s</string>
+
+    <string-array name="carreras">
+        <item>-- Seleccione --</item>
+        <item>Ingeniería de Sistemas</item>
+        <item>Ingeniería Civil</item>
+        <item>Administración</item>
+        <item>Contabilidad</item>
+        <item>Derecho</item>
+        <item>Otra</item>
+    </string-array>
+
     <!-- Inicio -->
     <string name="titulo_inicio">Bienvenido a FocusUp</string>
     <string name="saludo">Hola, %1$s</string>
