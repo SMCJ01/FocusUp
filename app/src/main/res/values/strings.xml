@@ -45,6 +45,12 @@
     <string name="saludo">Hola, %1$s</string>
     <string name="subtitulo_inicio">Organiza tu tiempo de estudio con la técnica Pomodoro</string>
     <string name="btn_mis_tareas">Mis tareas</string>
+    <string name="msg_usar_menu">También puedes usar el menú de arriba ⋮</string>
+
+    <!-- Menu -->
+    <string name="menu_tareas">Mis tareas</string>
+    <string name="menu_nueva_tarea">Nueva tarea</string>
+    <string name="menu_cerrar_sesion">Cerrar sesión</string>
 
     <!-- Lista de tareas -->
     <string name="titulo_tareas">Mis tareas</string>

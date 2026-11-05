@@ -39,4 +39,13 @@
         android:layout_marginTop="8dp"
         android:text="@string/titulo_nueva_tarea" />
 
+    <TextView
+        android:id="@+id/tvAyudaMenu"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/msg_usar_menu"
+        android:textColor="@color/gris"
+        android:textSize="14sp" />
+
 </LinearLayout>
