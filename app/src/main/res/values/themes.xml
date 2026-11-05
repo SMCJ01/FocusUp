@@ -3,7 +3,7 @@
         <item name="colorPrimary">@color/rojo</item>
         <item name="colorPrimaryVariant">@color/rojo_oscuro</item>
         <item name="colorOnPrimary">@color/white</item>
-        <item name="colorSecondary">@color/verde</item>
+        <item name="colorSecondary">@color/rojo</item>
         <item name="colorOnSecondary">@color/white</item>
         <item name="android:statusBarColor">@color/rojo_oscuro</item>
         <item name="android:windowBackground">@color/fondo</item>
