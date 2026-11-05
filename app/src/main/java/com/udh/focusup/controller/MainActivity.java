@@ -12,7 +12,7 @@ import com.udh.focusup.R;
 public class MainActivity extends AppCompatActivity {
 
     TextView tvBienvenida;
-    Button btnMisTareas;
+    Button btnMisTareas, btnNuevaTarea;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -21,6 +21,7 @@ public class MainActivity extends AppCompatActivity {
 
         tvBienvenida = findViewById(R.id.tvBienvenida);
         btnMisTareas = findViewById(R.id.btnMisTareas);
+        btnNuevaTarea = findViewById(R.id.btnNuevaTarea);
 
         // recibimos el nombre que viene del login
         String nombre = getIntent().getStringExtra("nombre");
@@ -30,6 +31,11 @@ public class MainActivity extends AppCompatActivity {
 
         btnMisTareas.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, TareasActivity.class);
+            startActivity(intent);
+        });
+
+        btnNuevaTarea.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, NuevaTareaActivity.class);
             startActivity(intent);
         });
     }

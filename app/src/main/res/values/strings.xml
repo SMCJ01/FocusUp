@@ -60,4 +60,30 @@
     <string name="lbl_fecha_limite">Fecha límite</string>
     <string name="lbl_descripcion">Descripción</string>
     <string name="btn_volver">Volver a la lista</string>
+
+    <!-- Nueva tarea -->
+    <string name="titulo_nueva_tarea">Nueva tarea</string>
+    <string name="lbl_nombre_tarea">Nombre de la tarea</string>
+    <string name="hint_nombre_tarea">Ej. Estudiar para el parcial</string>
+    <string name="hint_pomodoros">Ej. 4</string>
+    <string name="hint_fecha">dd/mm/aaaa</string>
+    <string name="hint_descripcion">Escribe una breve descripción</string>
+    <string name="rb_alta">Alta</string>
+    <string name="rb_media">Media</string>
+    <string name="rb_baja">Baja</string>
+    <string name="sw_recordatorio">Activar recordatorio</string>
+    <string name="btn_guardar">Guardar tarea</string>
+    <string name="msg_elija_asignatura">Selecciona una asignatura</string>
+    <string name="msg_elija_prioridad">Selecciona la prioridad</string>
+    <string name="msg_tarea_guardada">Tarea \"%1$s\" lista (aún no se guarda en BD)</string>
+
+    <string-array name="asignaturas">
+        <item>-- Seleccione --</item>
+        <item>Cálculo II</item>
+        <item>Física II</item>
+        <item>Ingeniería de Software</item>
+        <item>Base de Datos</item>
+        <item>Aplicaciones Móviles</item>
+        <item>Inglés IV</item>
+    </string-array>
 </resources>
