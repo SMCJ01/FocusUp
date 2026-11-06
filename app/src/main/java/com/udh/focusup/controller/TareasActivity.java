@@ -12,45 +12,29 @@ import com.udh.focusup.model.DatosEjemplo;
 import com.udh.focusup.model.Tarea;
 import com.udh.focusup.view.TareaAdapter;
 
-import java.util.ArrayList;
+import java.util.List;
 
 public class TareasActivity extends AppCompatActivity {
-
-    RecyclerView rvTareas;
-    TareaAdapter adapter;
-    ArrayList<Tarea> listaTareas;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_tareas);
-        setTitle(R.string.titulo_tareas);
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
-        rvTareas = findViewById(R.id.rvTareas);
+        List<Tarea> datos = DatosEjemplo.getTareas();
 
-        // datos de ejemplo que vienen del model
-        listaTareas = DatosEjemplo.getTareas();
+        RecyclerView rv = findViewById(R.id.rvTareas);
+        rv.setLayoutManager(new LinearLayoutManager(this));
 
-        // al tocar una tarea abrimos el detalle y le mandamos los datos
-        adapter = new TareaAdapter(listaTareas, tarea -> {
+        // al tocar una tarea abrimos el detalle
+        TareaAdapter adapter = new TareaAdapter(datos, t -> {
             Intent intent = new Intent(TareasActivity.this, DetalleTareaActivity.class);
-            intent.putExtra("nombre", tarea.getNombre());
-            intent.putExtra("asignatura", tarea.getAsignatura());
-            intent.putExtra("prioridad", tarea.getPrioridad());
-            intent.putExtra("pomodoros", tarea.getPomodoros());
-            intent.putExtra("fecha", tarea.getFechaLimite());
-            intent.putExtra("descripcion", tarea.getDescripcion());
+            intent.putExtra("nombre", t.getNombre());
+            intent.putExtra("asignatura", t.getAsignatura());
+            intent.putExtra("prioridad", t.getPrioridad());
+            intent.putExtra("pomodoros", t.getPomodoros());
             startActivity(intent);
         });
-
-        rvTareas.setLayoutManager(new LinearLayoutManager(this));
-        rvTareas.setAdapter(adapter);
-    }
-
-    @Override
-    public boolean onSupportNavigateUp() {
-        finish();
-        return true;
+        rv.setAdapter(adapter);
     }
 }

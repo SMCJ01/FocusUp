@@ -2,8 +2,8 @@ package com.udh.focusup.controller;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
-import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.Toast;
 
@@ -13,8 +13,7 @@ import com.udh.focusup.R;
 
 public class LoginActivity extends AppCompatActivity {
 
-    EditText etCorreo, etPassword;
-    CheckBox cbRecordar;
+    EditText etUsuario, etPassword;
     Button btnIngresar, btnIrRegistro;
 
     @Override
@@ -22,44 +21,35 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        etCorreo = findViewById(R.id.etCorreo);
+        etUsuario = findViewById(R.id.etUsuario);
         etPassword = findViewById(R.id.etPassword);
-        cbRecordar = findViewById(R.id.cbRecordar);
         btnIngresar = findViewById(R.id.btnIngresar);
         btnIrRegistro = findViewById(R.id.btnIrRegistro);
 
-        btnIngresar.setOnClickListener(v -> ingresar());
+        btnIngresar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String usuario = etUsuario.getText().toString();
+                String password = etPassword.getText().toString();
 
-        btnIrRegistro.setOnClickListener(v -> {
-            Intent intent = new Intent(LoginActivity.this, RegistroActivity.class);
-            startActivity(intent);
+                if (usuario.isEmpty() || password.isEmpty()) {
+                    Toast.makeText(LoginActivity.this, R.string.msg_complete_campos, Toast.LENGTH_SHORT).show();
+                } else {
+                    // enviamos el usuario a la siguiente pantalla
+                    Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+                    intent.putExtra("nombre", usuario);
+                    startActivity(intent);
+                    finish();
+                }
+            }
         });
-    }
 
-    private void ingresar() {
-        String correo = etCorreo.getText().toString().trim();
-        String password = etPassword.getText().toString().trim();
-
-        if (correo.isEmpty()) {
-            etCorreo.setError(getString(R.string.error_campo_vacio));
-        }
-        if (password.isEmpty()) {
-            etPassword.setError(getString(R.string.error_campo_vacio));
-        }
-        if (correo.isEmpty() || password.isEmpty()) {
-            Toast.makeText(this, R.string.msg_complete_campos, Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        // por ahora no se valida con base de datos, solo pasamos a la pantalla de inicio
-        String nombre = correo;
-        if (correo.contains("@")) {
-            nombre = correo.substring(0, correo.indexOf("@"));
-        }
-
-        Intent intent = new Intent(LoginActivity.this, MainActivity.class);
-        intent.putExtra("nombre", nombre);
-        startActivity(intent);
-        finish();
+        btnIrRegistro.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(LoginActivity.this, RegistroActivity.class);
+                startActivity(intent);
+            }
+        });
     }
 }

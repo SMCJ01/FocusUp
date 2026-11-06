@@ -1,6 +1,7 @@
 package com.udh.focusup.controller;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
@@ -10,41 +11,31 @@ import com.udh.focusup.R;
 
 public class DetalleTareaActivity extends AppCompatActivity {
 
-    TextView tvDetalleNombre, tvDetalleAsignatura, tvDetallePrioridad, tvDetallePomodoros, tvDetalleFecha, tvDetalleDescripcion;
+    TextView tvNombre, tvAsignatura, tvPrioridad, tvPomodoros;
     Button btnVolver;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_detalle_tarea);
-        setTitle(R.string.titulo_detalle);
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
-        tvDetalleNombre = findViewById(R.id.tvDetalleNombre);
-        tvDetalleAsignatura = findViewById(R.id.tvDetalleAsignatura);
-        tvDetallePrioridad = findViewById(R.id.tvDetallePrioridad);
-        tvDetallePomodoros = findViewById(R.id.tvDetallePomodoros);
-        tvDetalleFecha = findViewById(R.id.tvDetalleFecha);
-        tvDetalleDescripcion = findViewById(R.id.tvDetalleDescripcion);
+        tvNombre = findViewById(R.id.tvNombre);
+        tvAsignatura = findViewById(R.id.tvAsignatura);
+        tvPrioridad = findViewById(R.id.tvPrioridad);
+        tvPomodoros = findViewById(R.id.tvPomodoros);
         btnVolver = findViewById(R.id.btnVolver);
 
-        // recibimos los datos que mando TareasActivity
-        Bundle datos = getIntent().getExtras();
-        if (datos != null) {
-            tvDetalleNombre.setText(datos.getString("nombre"));
-            tvDetalleAsignatura.setText(datos.getString("asignatura"));
-            tvDetallePrioridad.setText(datos.getString("prioridad"));
-            tvDetallePomodoros.setText(String.valueOf(datos.getInt("pomodoros")));
-            tvDetalleFecha.setText(datos.getString("fecha"));
-            tvDetalleDescripcion.setText(datos.getString("descripcion"));
-        }
+        // recibimos los datos de la tarea
+        tvNombre.setText(getIntent().getStringExtra("nombre"));
+        tvAsignatura.setText(getIntent().getStringExtra("asignatura"));
+        tvPrioridad.setText(getIntent().getStringExtra("prioridad"));
+        tvPomodoros.setText(String.valueOf(getIntent().getIntExtra("pomodoros", 0)));
 
-        btnVolver.setOnClickListener(v -> finish());
-    }
-
-    @Override
-    public boolean onSupportNavigateUp() {
-        finish();
-        return true;
+        btnVolver.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                finish();
+            }
+        });
     }
 }

@@ -11,56 +11,53 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.udh.focusup.R;
 import com.udh.focusup.model.Tarea;
 
-import java.util.ArrayList;
+import java.util.List;
 
-public class TareaAdapter extends RecyclerView.Adapter<TareaAdapter.TareaViewHolder> {
+public class TareaAdapter extends RecyclerView.Adapter<TareaAdapter.ViewHolder> {
 
-    // interface para avisar a la activity cuando se pulsa una tarea
     public interface OnItemClickListener {
         void onItemClick(Tarea tarea);
     }
 
-    private ArrayList<Tarea> lista;
-    private OnItemClickListener listener;
+    private final List<Tarea> lista;
+    private final OnItemClickListener listener;
 
-    public TareaAdapter(ArrayList<Tarea> lista, OnItemClickListener listener) {
+    public TareaAdapter(List<Tarea> lista, OnItemClickListener listener) {
         this.lista = lista;
         this.listener = listener;
     }
 
+    public static class ViewHolder extends RecyclerView.ViewHolder {
+        TextView tvNombre, tvAsignatura, tvPrioridad;
+
+        public ViewHolder(View itemView) {
+            super(itemView);
+            tvNombre = itemView.findViewById(R.id.tvNombre);
+            tvAsignatura = itemView.findViewById(R.id.tvAsignatura);
+            tvPrioridad = itemView.findViewById(R.id.tvPrioridad);
+        }
+    }
+
     @NonNull
     @Override
-    public TareaViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View vista = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_tarea, parent, false);
-        return new TareaViewHolder(vista);
+    public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View v = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.item_tarea, parent, false);
+        return new ViewHolder(v);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull TareaViewHolder holder, int position) {
-        Tarea tarea = lista.get(position);
-        holder.tvNombreTarea.setText(tarea.getNombre());
-        holder.tvAsignaturaTarea.setText(tarea.getAsignatura());
-        holder.tvPrioridadTarea.setText(holder.itemView.getContext().getString(R.string.item_prioridad, tarea.getPrioridad()));
-        holder.tvPomodorosTarea.setText(holder.itemView.getContext().getString(R.string.item_pomodoros, tarea.getPomodoros()));
+    public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+        Tarea t = lista.get(position);
+        holder.tvNombre.setText(t.getNombre());
+        holder.tvAsignatura.setText(t.getAsignatura());
+        holder.tvPrioridad.setText("Prioridad: " + t.getPrioridad());
 
-        holder.itemView.setOnClickListener(v -> listener.onItemClick(tarea));
+        holder.itemView.setOnClickListener(v -> listener.onItemClick(t));
     }
 
     @Override
     public int getItemCount() {
         return lista.size();
-    }
-
-    public static class TareaViewHolder extends RecyclerView.ViewHolder {
-
-        TextView tvNombreTarea, tvAsignaturaTarea, tvPrioridadTarea, tvPomodorosTarea;
-
-        public TareaViewHolder(@NonNull View itemView) {
-            super(itemView);
-            tvNombreTarea = itemView.findViewById(R.id.tvNombreTarea);
-            tvAsignaturaTarea = itemView.findViewById(R.id.tvAsignaturaTarea);
-            tvPrioridadTarea = itemView.findViewById(R.id.tvPrioridadTarea);
-            tvPomodorosTarea = itemView.findViewById(R.id.tvPomodorosTarea);
-        }
     }
 }
