@@ -3,63 +3,42 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:padding="16dp">
 
     <TextView
         android:id="@+id/tvTituloLogin"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:gravity="center"
+        android:layout_gravity="center"
+        android:layout_marginBottom="24dp"
         android:text="@string/titulo_login"
         android:textColor="@color/rojo"
-        android:textSize="36sp"
+        android:textSize="28sp"
         android:textStyle="bold" />
 
     <TextView
-        android:id="@+id/tvSubtituloLogin"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="32dp"
-        android:gravity="center"
-        android:text="@string/subtitulo_login"
-        android:textSize="16sp" />
-
-    <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/lbl_correo"
-        android:textSize="14sp" />
+        android:text="@string/lbl_usuario" />
 
     <EditText
-        android:id="@+id/etCorreo"
+        android:id="@+id/etUsuario"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="@string/hint_correo"
-        android:inputType="textEmailAddress"
-        android:minHeight="48dp" />
+        android:hint="@string/hint_usuario"
+        android:inputType="text" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="@string/lbl_password"
-        android:textSize="14sp" />
+        android:text="@string/lbl_password" />
 
     <EditText
         android:id="@+id/etPassword"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="@string/hint_password"
-        android:inputType="textPassword"
-        android:minHeight="48dp" />
-
-    <CheckBox
-        android:id="@+id/cbRecordar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="@string/cb_recordar" />
+        android:inputType="textPassword" />
 
     <Button
         android:id="@+id/btnIngresar"
@@ -70,7 +49,6 @@
 
     <Button
         android:id="@+id/btnIrRegistro"
-        style="@style/Widget.MaterialComponents.Button.TextButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/btn_ir_registro" />

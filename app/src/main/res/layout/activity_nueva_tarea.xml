@@ -1,133 +1,101 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
 
-    <LinearLayout
+    <TextView
+        android:id="@+id/tvTituloNuevaTarea"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginBottom="16dp"
+        android:text="@string/titulo_nueva_tarea"
+        android:textColor="@color/rojo"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/lbl_nombre_tarea" />
+
+    <EditText
+        android:id="@+id/etNombreTarea"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="24dp">
+        android:hint="@string/hint_nombre_tarea"
+        android:inputType="text" />
 
-        <TextView
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/lbl_asignatura" />
+
+    <Spinner
+        android:id="@+id/spAsignatura"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:entries="@array/asignaturas" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/lbl_prioridad" />
+
+    <RadioGroup
+        android:id="@+id/rgPrioridad"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <RadioButton
+            android:id="@+id/rbAlta"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/lbl_nombre_tarea"
-            android:textSize="14sp" />
+            android:text="@string/rb_alta" />
 
-        <EditText
-            android:id="@+id/etNombreTarea"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/hint_nombre_tarea"
-            android:inputType="text"
-            android:minHeight="48dp" />
-
-        <TextView
+        <RadioButton
+            android:id="@+id/rbMedia"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/lbl_asignatura"
-            android:textSize="14sp" />
+            android:text="@string/rb_media" />
 
-        <Spinner
-            android:id="@+id/spAsignatura"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:entries="@array/asignaturas"
-            android:minHeight="48dp" />
-
-        <TextView
+        <RadioButton
+            android:id="@+id/rbBaja"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/lbl_prioridad"
-            android:textSize="14sp" />
+            android:text="@string/rb_baja" />
+    </RadioGroup>
 
-        <RadioGroup
-            android:id="@+id/rgPrioridad"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/lbl_pomodoros" />
 
-            <RadioButton
-                android:id="@+id/rbAlta"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/rb_alta" />
+    <EditText
+        android:id="@+id/etPomodoros"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/hint_pomodoros"
+        android:inputType="number" />
 
-            <RadioButton
-                android:id="@+id/rbMedia"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/rb_media" />
+    <Switch
+        android:id="@+id/swRecordatorio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/sw_recordatorio" />
 
-            <RadioButton
-                android:id="@+id/rbBaja"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/rb_baja" />
-        </RadioGroup>
+    <Button
+        android:id="@+id/btnGuardar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/btn_guardar" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/lbl_pomodoros"
-            android:textSize="14sp" />
-
-        <EditText
-            android:id="@+id/etPomodoros"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/hint_pomodoros"
-            android:inputType="number"
-            android:minHeight="48dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/lbl_fecha_limite"
-            android:textSize="14sp" />
-
-        <EditText
-            android:id="@+id/etFechaLimite"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/hint_fecha"
-            android:inputType="date"
-            android:minHeight="48dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/lbl_descripcion"
-            android:textSize="14sp" />
-
-        <EditText
-            android:id="@+id/etDescripcion"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/hint_descripcion"
-            android:inputType="textMultiLine"
-            android:minHeight="48dp" />
-
-        <androidx.appcompat.widget.SwitchCompat
-            android:id="@+id/swRecordatorio"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:minHeight="48dp"
-            android:text="@string/sw_recordatorio" />
-
-        <Button
-            android:id="@+id/btnGuardar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/btn_guardar" />
-
-    </LinearLayout>
-</ScrollView>
+</LinearLayout>

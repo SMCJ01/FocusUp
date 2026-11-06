@@ -21,25 +21,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".controller.MainActivity"
-            android:exported="false" />
-        <activity
-            android:name=".controller.RegistroActivity"
-            android:exported="false"
-            android:parentActivityName=".controller.LoginActivity" />
-        <activity
-            android:name=".controller.TareasActivity"
-            android:exported="false"
-            android:parentActivityName=".controller.MainActivity" />
-        <activity
-            android:name=".controller.DetalleTareaActivity"
-            android:exported="false"
-            android:parentActivityName=".controller.TareasActivity" />
-        <activity
-            android:name=".controller.NuevaTareaActivity"
-            android:exported="false"
-            android:parentActivityName=".controller.MainActivity" />
+        <activity android:name=".controller.RegistroActivity" />
+        <activity android:name=".controller.MainActivity" />
+        <activity android:name=".controller.TareasActivity" />
+        <activity android:name=".controller.DetalleTareaActivity" />
+        <activity android:name=".controller.NuevaTareaActivity" />
     </application>
 
 </manifest>

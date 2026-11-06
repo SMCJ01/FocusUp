@@ -2,50 +2,44 @@
     <string name="app_name">FocusUp</string>
 
     <!-- Login -->
-    <string name="titulo_login">FocusUp</string>
-    <string name="subtitulo_login">Inicia sesión para continuar</string>
-    <string name="lbl_correo">Correo electrónico</string>
-    <string name="hint_correo">ejemplo@udh.edu.pe</string>
+    <string name="titulo_login">Iniciar sesión</string>
+    <string name="lbl_usuario">Usuario</string>
+    <string name="hint_usuario">Ingresa tu usuario</string>
     <string name="lbl_password">Contraseña</string>
     <string name="hint_password">Ingresa tu contraseña</string>
-    <string name="cb_recordar">Recordar mis datos</string>
     <string name="btn_ingresar">Ingresar</string>
-    <string name="btn_ir_registro">¿No tienes cuenta? Regístrate</string>
-    <string name="error_campo_vacio">Este campo es obligatorio</string>
+    <string name="btn_ir_registro">Crear cuenta</string>
     <string name="msg_complete_campos">Completa todos los campos</string>
 
     <!-- Registro -->
     <string name="titulo_registro">Crear cuenta</string>
-    <string name="lbl_nombre">Nombre completo</string>
-    <string name="hint_nombre">Ej. Juan Pérez</string>
+    <string name="lbl_nombre">Nombre</string>
+    <string name="hint_nombre">Ingresa tu nombre</string>
+    <string name="lbl_correo">Correo</string>
+    <string name="hint_correo">Ingresa tu correo</string>
     <string name="lbl_carrera">Carrera</string>
-    <string name="lbl_turno">Turno de estudio</string>
+    <string name="lbl_turno">Turno</string>
     <string name="rb_manana">Mañana</string>
     <string name="rb_tarde">Tarde</string>
     <string name="rb_noche">Noche</string>
     <string name="cb_terminos">Acepto los términos y condiciones</string>
-    <string name="btn_registrar">Registrarme</string>
-    <string name="msg_elija_carrera">Selecciona una carrera</string>
-    <string name="msg_elija_turno">Selecciona un turno</string>
-    <string name="msg_acepte_terminos">Debes aceptar los términos</string>
-    <string name="msg_registro_ok">Cuenta creada para %1$s</string>
+    <string name="btn_registrar">Registrar</string>
+    <string name="msg_registro_ok">Cuenta creada</string>
 
     <string-array name="carreras">
-        <item>-- Seleccione --</item>
+        <item>Seleccione</item>
         <item>Ingeniería de Sistemas</item>
         <item>Ingeniería Civil</item>
         <item>Administración</item>
         <item>Contabilidad</item>
         <item>Derecho</item>
-        <item>Otra</item>
     </string-array>
 
     <!-- Inicio -->
-    <string name="titulo_inicio">Bienvenido a FocusUp</string>
-    <string name="saludo">Hola, %1$s</string>
+    <string name="bienvenido">Bienvenido</string>
     <string name="subtitulo_inicio">Organiza tu tiempo de estudio con la técnica Pomodoro</string>
     <string name="btn_mis_tareas">Mis tareas</string>
-    <string name="msg_usar_menu">También puedes usar el menú de arriba ⋮</string>
+    <string name="btn_nueva_tarea">Nueva tarea</string>
 
     <!-- Menu -->
     <string name="menu_tareas">Mis tareas</string>
@@ -54,42 +48,32 @@
 
     <!-- Lista de tareas -->
     <string name="titulo_tareas">Mis tareas</string>
-    <string name="subtitulo_tareas">Toca una tarea para ver su detalle</string>
-    <string name="item_prioridad">Prioridad: %1$s</string>
-    <string name="item_pomodoros">Pomodoros: %1$d</string>
 
     <!-- Detalle -->
     <string name="titulo_detalle">Detalle de la tarea</string>
     <string name="lbl_asignatura">Asignatura</string>
     <string name="lbl_prioridad">Prioridad</string>
-    <string name="lbl_pomodoros">Pomodoros estimados</string>
-    <string name="lbl_fecha_limite">Fecha límite</string>
-    <string name="lbl_descripcion">Descripción</string>
-    <string name="btn_volver">Volver a la lista</string>
+    <string name="lbl_pomodoros">Pomodoros</string>
+    <string name="btn_volver">Volver</string>
 
     <!-- Nueva tarea -->
     <string name="titulo_nueva_tarea">Nueva tarea</string>
     <string name="lbl_nombre_tarea">Nombre de la tarea</string>
-    <string name="hint_nombre_tarea">Ej. Estudiar para el parcial</string>
-    <string name="hint_pomodoros">Ej. 4</string>
-    <string name="hint_fecha">dd/mm/aaaa</string>
-    <string name="hint_descripcion">Escribe una breve descripción</string>
+    <string name="hint_nombre_tarea">Ingresa el nombre de la tarea</string>
+    <string name="hint_pomodoros">Cantidad de pomodoros</string>
     <string name="rb_alta">Alta</string>
     <string name="rb_media">Media</string>
     <string name="rb_baja">Baja</string>
     <string name="sw_recordatorio">Activar recordatorio</string>
-    <string name="btn_guardar">Guardar tarea</string>
-    <string name="msg_elija_asignatura">Selecciona una asignatura</string>
-    <string name="msg_elija_prioridad">Selecciona la prioridad</string>
-    <string name="msg_tarea_guardada">Tarea \"%1$s\" lista (aún no se guarda en BD)</string>
+    <string name="btn_guardar">Guardar</string>
+    <string name="msg_tarea_guardada">Tarea guardada</string>
 
     <string-array name="asignaturas">
-        <item>-- Seleccione --</item>
+        <item>Seleccione</item>
         <item>Cálculo II</item>
         <item>Física II</item>
         <item>Ingeniería de Software</item>
         <item>Base de Datos</item>
         <item>Aplicaciones Móviles</item>
-        <item>Inglés IV</item>
     </string-array>
 </resources>

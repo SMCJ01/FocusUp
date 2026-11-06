@@ -3,56 +3,65 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:padding="16dp">
 
     <TextView
-        android:id="@+id/tvDetalleNombre"
-        android:layout_width="match_parent"
+        android:id="@+id/tvTituloDetalle"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_gravity="center"
         android:layout_marginBottom="16dp"
-        android:textColor="@color/rojo_oscuro"
+        android:text="@string/titulo_detalle"
+        android:textColor="@color/rojo"
         android:textSize="24sp"
         android:textStyle="bold" />
 
     <TextView
-        style="@style/EtiquetaDetalle"
+        android:id="@+id/tvNombre"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:textColor="@color/black"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:text="@string/lbl_asignatura" />
 
     <TextView
-        android:id="@+id/tvDetalleAsignatura"
-        style="@style/ValorDetalle" />
+        android:id="@+id/tvAsignatura"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:textColor="@color/black"
+        android:textSize="18sp" />
 
     <TextView
-        style="@style/EtiquetaDetalle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:text="@string/lbl_prioridad" />
 
     <TextView
-        android:id="@+id/tvDetallePrioridad"
-        style="@style/ValorDetalle" />
+        android:id="@+id/tvPrioridad"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:textColor="@color/black"
+        android:textSize="18sp" />
 
     <TextView
-        style="@style/EtiquetaDetalle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:text="@string/lbl_pomodoros" />
 
     <TextView
-        android:id="@+id/tvDetallePomodoros"
-        style="@style/ValorDetalle" />
-
-    <TextView
-        style="@style/EtiquetaDetalle"
-        android:text="@string/lbl_fecha_limite" />
-
-    <TextView
-        android:id="@+id/tvDetalleFecha"
-        style="@style/ValorDetalle" />
-
-    <TextView
-        style="@style/EtiquetaDetalle"
-        android:text="@string/lbl_descripcion" />
-
-    <TextView
-        android:id="@+id/tvDetalleDescripcion"
-        style="@style/ValorDetalle" />
+        android:id="@+id/tvPomodoros"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/black"
+        android:textSize="18sp" />
 
     <Button
         android:id="@+id/btnVolver"
