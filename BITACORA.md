@@ -2,24 +2,24 @@
 
 ## Entrada 1 - 05/11/2026
 
-**Qué se avanzó:** Creé el proyecto en Android Studio con Java, los paquetes model, view y controller, y la pantalla de login con validación de campos vacíos.
+**Qué se avanzó:** Creé el proyecto en Android Studio con los paquetes model, view y controller, y la pantalla de login.
 
-**Dificultad:** Al compilar por primera vez salió el error `Could not resolve androidx.activity:activity:1.8.0` (No cached version available for offline mode).
+**Dificultad:** Al compilar salió el error `Could not resolve androidx.activity:activity:1.8.0` (No cached version available for offline mode).
 
-**Cómo se resolvió:** Gradle estaba en modo offline y esa librería no estaba descargada. Lo compilé con internet para que descargue las dependencias y ya funcionó.
+**Cómo se resolvió:** Gradle estaba en modo offline y faltaba descargar esa librería. Compilé con internet y se descargó.
 
 ## Entrada 2 - 05/11/2026
 
-**Qué se avanzó:** Hice el formulario de registro (EditText, Spinner, RadioButton y CheckBox) y el formulario de nueva tarea (con Switch). También la lista de tareas con RecyclerView, el Adapter y la pantalla de detalle.
+**Qué se avanzó:** Hice los formularios de registro y nueva tarea, el RecyclerView con su Adapter y la pantalla de detalle.
 
-**Dificultad:** En el Spinner la primera opción siempre está seleccionada, entonces la validación no detectaba cuando el usuario no elegía nada. Además, al tocar una tarea no sabía cómo pasar el clic del Adapter a la Activity.
+**Dificultad:** En el Spinner siempre queda seleccionada la primera opción, entonces no podía saber si el usuario eligió algo. También no sabía cómo hacer clic en un elemento del RecyclerView.
 
-**Cómo se resolvió:** Puse "-- Seleccione --" como primer elemento del arreglo y valido que `getSelectedItemPosition()` no sea 0. Para el clic creé una interface `OnItemClickListener` en el Adapter y la Activity abre el detalle con `putExtra`.
+**Cómo se resolvió:** Puse "Seleccione" como primera opción y valido que la posición no sea 0. Para el clic hice la interfaz OnItemClickListener en el Adapter como en la clase de RecyclerView.
 
 ## Entrada 3 - 05/11/2026
 
-**Qué se avanzó:** Agregué el menú de opciones en la pantalla principal (Mis tareas, Nueva tarea y Cerrar sesión), la flecha de regresar en las pantallas y tomé las capturas en el emulador.
+**Qué se avanzó:** Agregué el menú de opciones y tomé las capturas en el emulador.
 
-**Dificultad:** Al revisar las capturas vi que en la lista decía "1 pomodoros" y que los RadioButton y CheckBox salían de color verde, que no combinaba con el rojo de la app.
+**Dificultad:** Usaba el tema con ActionBar y otras cosas que no vimos en clase.
 
-**Cómo se resolvió:** Cambié el texto a "Pomodoros: 1" en strings.xml y en themes.xml cambié `colorSecondary` a rojo para que todos los controles tengan el mismo color.
+**Cómo se resolvió:** Cambié el tema a NoActionBar y puse una Toolbar con setSupportActionBar() como en la clase de Menús y Action Bar. Los botones los dejé con setOnClickListener(new View.OnClickListener()).

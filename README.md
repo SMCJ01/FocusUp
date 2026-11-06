@@ -6,49 +6,38 @@ Aplicación Android para organizar el tiempo de estudio con la técnica Pomodoro
 - **Docente:** Mg. Omar Sulca Correa
 - **Estudiante:** Solorzano Moya, Crilmer Juan
 
-En este hito están las pantallas, los formularios, una lista de ejemplo con RecyclerView y la navegación entre activities. Todavía **no** tiene base de datos.
+En este hito están las pantallas, los formularios, una lista de ejemplo con RecyclerView y la navegación entre activities. Todavía no tiene base de datos.
 
-## Pantallas (Activities)
+## Activities
 
-| Activity | Qué hace |
+| Activity | Descripción |
 |---|---|
-| LoginActivity | Pantalla de inicio de la app. Formulario de correo y contraseña. Envía el nombre a MainActivity con `putExtra` |
-| RegistroActivity | Formulario de registro (EditText, Spinner, RadioButton, CheckBox, Button) con validación |
-| MainActivity | Pantalla principal con botones y menú de opciones |
-| TareasActivity | Lista de tareas con RecyclerView (6 tareas de ejemplo) |
-| DetalleTareaActivity | Muestra el detalle de la tarea que se tocó en la lista (recibe datos con `putExtra`) |
-| NuevaTareaActivity | Formulario de nueva tarea (EditText, Spinner, RadioButton, Switch, Button) con validación |
+| LoginActivity | Pantalla de inicio. Pide usuario y contraseña y envía el usuario a MainActivity con putExtra |
+| RegistroActivity | Formulario de registro (EditText, Spinner, RadioButton, CheckBox y Button) |
+| MainActivity | Pantalla principal con Toolbar y menú de opciones |
+| TareasActivity | Lista de tareas con RecyclerView (5 tareas de ejemplo) |
+| DetalleTareaActivity | Muestra los datos de la tarea seleccionada |
+| NuevaTareaActivity | Formulario de nueva tarea (EditText, Spinner, RadioButton, Switch y Button) |
 
 ## Navegación
 
-```
-LoginActivity --> RegistroActivity
-      |
-      v
-MainActivity --(botones y menú)--> TareasActivity --> DetalleTareaActivity
-      |
-      +--(botones y menú)--> NuevaTareaActivity
-      |
-      +--(menú: Cerrar sesión)--> LoginActivity
-```
+- Login → Registro (botón Crear cuenta)
+- Login → Inicio (botón Ingresar, envía el usuario con putExtra)
+- Inicio → Mis tareas / Nueva tarea (botones y menú)
+- Mis tareas → Detalle (al tocar una tarea, envía los datos con putExtra)
+- Menú → Cerrar sesión vuelve al Login
 
-El menú está en `res/menu/menu_principal.xml` y tiene 3 opciones: Mis tareas, Nueva tarea y Cerrar sesión.
+El menú está en `res/menu/menu_principal.xml`.
 
 ## Estructura MVC
 
-```
-app/src/main/java/com/udh/focusup/
-├── model/        Tarea.java, DatosEjemplo.java (lista de ejemplo)
-├── view/         TareaAdapter.java (Adapter y ViewHolder)
-└── controller/   LoginActivity, RegistroActivity, MainActivity,
-                  TareasActivity, DetalleTareaActivity, NuevaTareaActivity
-```
-
-Los layouts XML están en `res/layout` y todos los textos en `res/values/strings.xml`.
+- **model:** Tarea.java y DatosEjemplo.java (lista de ejemplo)
+- **view:** TareaAdapter.java y los layouts XML de `res/layout`
+- **controller:** las Activities
 
 ## Capturas
 
-| Login | Validación login | Registro |
+| Login | Validación | Registro |
 |---|---|---|
 | ![](evidencias/capturas/01_login.png) | ![](evidencias/capturas/02_login_validacion.png) | ![](evidencias/capturas/03_registro.png) |
 
@@ -56,18 +45,10 @@ Los layouts XML están en `res/layout` y todos los textos en `res/values/strings
 |---|---|---|
 | ![](evidencias/capturas/04_registro_enviado.png) | ![](evidencias/capturas/05_inicio.png) | ![](evidencias/capturas/06_menu.png) |
 
-| Lista (RecyclerView) | Detalle | Validación nueva tarea |
+| RecyclerView | Detalle | Validación nueva tarea |
 |---|---|---|
 | ![](evidencias/capturas/07_lista_tareas.png) | ![](evidencias/capturas/08_detalle_tarea.png) | ![](evidencias/capturas/09_nueva_tarea_validacion.png) |
 
-| Nueva tarea | Nueva tarea enviada |
+| Nueva tarea | Tarea guardada |
 |---|---|
 | ![](evidencias/capturas/10_nueva_tarea.png) | ![](evidencias/capturas/11_nueva_tarea_enviada.png) |
-
-## Cómo ejecutar
-
-1. Abrir la carpeta del proyecto en Android Studio.
-2. Esperar que sincronice Gradle.
-3. Ejecutar en un emulador o celular con Android 8.0 (API 26) o superior.
-
-Para entrar se puede escribir cualquier correo y contraseña (todavía no se valida con base de datos).
