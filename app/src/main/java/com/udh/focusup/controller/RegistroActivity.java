@@ -41,7 +41,6 @@ public class RegistroActivity extends AppCompatActivity {
                 String correo = etCorreo.getText().toString();
                 String password = etPassword.getText().toString();
 
-                // validamos que no haya campos vacios
                 if (nombre.isEmpty() || correo.isEmpty() || password.isEmpty()
                         || spCarrera.getSelectedItemPosition() == 0
                         || rgTurno.getCheckedRadioButtonId() == -1

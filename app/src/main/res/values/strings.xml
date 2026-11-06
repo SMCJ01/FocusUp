@@ -1,7 +1,6 @@
 <resources>
     <string name="app_name">FocusUp</string>
 
-    <!-- Login -->
     <string name="titulo_login">Iniciar sesión</string>
     <string name="lbl_usuario">Usuario</string>
     <string name="hint_usuario">Ingresa tu usuario</string>
@@ -11,7 +10,6 @@
     <string name="btn_ir_registro">Crear cuenta</string>
     <string name="msg_complete_campos">Completa todos los campos</string>
 
-    <!-- Registro -->
     <string name="titulo_registro">Crear cuenta</string>
     <string name="lbl_nombre">Nombre</string>
     <string name="hint_nombre">Ingresa tu nombre</string>
@@ -35,28 +33,23 @@
         <item>Derecho</item>
     </string-array>
 
-    <!-- Inicio -->
     <string name="bienvenido">Bienvenido</string>
     <string name="subtitulo_inicio">Organiza tu tiempo de estudio con la técnica Pomodoro</string>
     <string name="btn_mis_tareas">Mis tareas</string>
     <string name="btn_nueva_tarea">Nueva tarea</string>
 
-    <!-- Menu -->
     <string name="menu_tareas">Mis tareas</string>
     <string name="menu_nueva_tarea">Nueva tarea</string>
     <string name="menu_cerrar_sesion">Cerrar sesión</string>
 
-    <!-- Lista de tareas -->
     <string name="titulo_tareas">Mis tareas</string>
 
-    <!-- Detalle -->
     <string name="titulo_detalle">Detalle de la tarea</string>
     <string name="lbl_asignatura">Asignatura</string>
     <string name="lbl_prioridad">Prioridad</string>
     <string name="lbl_pomodoros">Pomodoros</string>
     <string name="btn_volver">Volver</string>
 
-    <!-- Nueva tarea -->
     <string name="titulo_nueva_tarea">Nueva tarea</string>
     <string name="lbl_nombre_tarea">Nombre de la tarea</string>
     <string name="hint_nombre_tarea">Ingresa el nombre de la tarea</string>

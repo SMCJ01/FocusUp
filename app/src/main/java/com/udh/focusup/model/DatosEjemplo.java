@@ -5,7 +5,6 @@ import java.util.List;
 
 public class DatosEjemplo {
 
-    // lista de tareas de ejemplo (todavia sin base de datos)
     public static List<Tarea> getTareas() {
         List<Tarea> datos = new ArrayList<>();
         datos.add(new Tarea("Estudiar para el parcial", "Cálculo II", "Alta", 4));

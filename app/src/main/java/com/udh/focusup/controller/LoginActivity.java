@@ -35,7 +35,6 @@ public class LoginActivity extends AppCompatActivity {
                 if (usuario.isEmpty() || password.isEmpty()) {
                     Toast.makeText(LoginActivity.this, R.string.msg_complete_campos, Toast.LENGTH_SHORT).show();
                 } else {
-                    // enviamos el usuario a la siguiente pantalla
                     Intent intent = new Intent(LoginActivity.this, MainActivity.class);
                     intent.putExtra("nombre", usuario);
                     startActivity(intent);

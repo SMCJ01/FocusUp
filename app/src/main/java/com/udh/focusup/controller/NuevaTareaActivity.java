@@ -39,13 +39,11 @@ public class NuevaTareaActivity extends AppCompatActivity {
                 String nombre = etNombreTarea.getText().toString();
                 String pomodoros = etPomodoros.getText().toString();
 
-                // validamos que no haya campos vacios
                 if (nombre.isEmpty() || pomodoros.isEmpty()
                         || spAsignatura.getSelectedItemPosition() == 0
                         || rgPrioridad.getCheckedRadioButtonId() == -1) {
                     Toast.makeText(NuevaTareaActivity.this, R.string.msg_complete_campos, Toast.LENGTH_SHORT).show();
                 } else {
-                    // todavia no se guarda en base de datos
                     Toast.makeText(NuevaTareaActivity.this, R.string.msg_tarea_guardada, Toast.LENGTH_SHORT).show();
                     finish();
                 }

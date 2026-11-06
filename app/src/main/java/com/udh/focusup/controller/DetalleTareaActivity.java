@@ -25,7 +25,6 @@ public class DetalleTareaActivity extends AppCompatActivity {
         tvPomodoros = findViewById(R.id.tvPomodoros);
         btnVolver = findViewById(R.id.btnVolver);
 
-        // recibimos los datos de la tarea
         tvNombre.setText(getIntent().getStringExtra("nombre"));
         tvAsignatura.setText(getIntent().getStringExtra("asignatura"));
         tvPrioridad.setText(getIntent().getStringExtra("prioridad"));

@@ -31,7 +31,6 @@ public class MainActivity extends AppCompatActivity {
         btnMisTareas = findViewById(R.id.btnMisTareas);
         btnNuevaTarea = findViewById(R.id.btnNuevaTarea);
 
-        // recibimos el nombre que viene del login
         String nombre = getIntent().getStringExtra("nombre");
         tvBienvenida.setText(getString(R.string.bienvenido) + " " + nombre);
 

@@ -26,7 +26,6 @@ public class TareasActivity extends AppCompatActivity {
         RecyclerView rv = findViewById(R.id.rvTareas);
         rv.setLayoutManager(new LinearLayoutManager(this));
 
-        // al tocar una tarea abrimos el detalle
         TareaAdapter adapter = new TareaAdapter(datos, t -> {
             Intent intent = new Intent(TareasActivity.this, DetalleTareaActivity.class);
             intent.putExtra("nombre", t.getNombre());
