@@ -1,3 +1,5 @@
+
+
 <resources>
     <string name="app_name">FocusUp</string>
 
@@ -69,4 +71,9 @@
         <item>Base de Datos</item>
         <item>Aplicaciones Móviles</item>
     </string-array>
+
+    <string name="error_campo_vacio">Este campo es obligatorio</string>
+    <string name="error_pomodoros">Ingresa un número mayor a 0</string>
+    <string name="error_asignatura">Selecciona una asignatura</string>
+    <string name="error_prioridad">Selecciona la prioridad</string>
 </resources>

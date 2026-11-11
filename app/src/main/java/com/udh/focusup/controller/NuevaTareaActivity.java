@@ -36,18 +36,40 @@ public class NuevaTareaActivity extends AppCompatActivity {
         btnGuardar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                String nombre = etNombreTarea.getText().toString();
-                String pomodoros = etPomodoros.getText().toString();
-
-                if (nombre.isEmpty() || pomodoros.isEmpty()
-                        || spAsignatura.getSelectedItemPosition() == 0
-                        || rgPrioridad.getCheckedRadioButtonId() == -1) {
-                    Toast.makeText(NuevaTareaActivity.this, R.string.msg_complete_campos, Toast.LENGTH_SHORT).show();
-                } else {
-                    Toast.makeText(NuevaTareaActivity.this, R.string.msg_tarea_guardada, Toast.LENGTH_SHORT).show();
-                    finish();
-                }
+                guardar();
             }
         });
+    }
+
+    private void guardar() {
+        String nombre = etNombreTarea.getText().toString().trim();
+        String pomodoros = etPomodoros.getText().toString().trim();
+        boolean valido = true;
+
+        if (nombre.isEmpty()) {
+            etNombreTarea.setError(getString(R.string.error_campo_vacio));
+            valido = false;
+        }
+
+        if (pomodoros.isEmpty()) {
+            etPomodoros.setError(getString(R.string.error_campo_vacio));
+            valido = false;
+        } else if (Integer.parseInt(pomodoros) <= 0) {
+            etPomodoros.setError(getString(R.string.error_pomodoros));
+            valido = false;
+        }
+
+        if (spAsignatura.getSelectedItemPosition() == 0) {
+            Toast.makeText(this, R.string.error_asignatura, Toast.LENGTH_SHORT).show();
+            valido = false;
+        } else if (rgPrioridad.getCheckedRadioButtonId() == -1) {
+            Toast.makeText(this, R.string.error_prioridad, Toast.LENGTH_SHORT).show();
+            valido = false;
+        }
+
+        if (valido) {
+            Toast.makeText(this, R.string.msg_tarea_guardada, Toast.LENGTH_SHORT).show();
+            finish();
+        }
     }
 }
