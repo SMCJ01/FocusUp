@@ -32,6 +32,7 @@ public class TareasActivity extends AppCompatActivity {
             intent.putExtra("asignatura", t.getAsignatura());
             intent.putExtra("prioridad", t.getPrioridad());
             intent.putExtra("pomodoros", t.getPomodoros());
+            intent.putExtra("fecha", t.getFechaLimite());
             startActivity(intent);
         });
         rv.setAdapter(adapter);

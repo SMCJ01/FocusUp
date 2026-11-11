@@ -11,7 +11,7 @@ import com.udh.focusup.R;
 
 public class DetalleTareaActivity extends AppCompatActivity {
 
-    TextView tvNombre, tvAsignatura, tvPrioridad, tvPomodoros;
+    TextView tvNombre, tvAsignatura, tvPrioridad, tvPomodoros, tvFecha;
     Button btnVolver;
 
     @Override
@@ -23,13 +23,14 @@ public class DetalleTareaActivity extends AppCompatActivity {
         tvAsignatura = findViewById(R.id.tvAsignatura);
         tvPrioridad = findViewById(R.id.tvPrioridad);
         tvPomodoros = findViewById(R.id.tvPomodoros);
+        tvFecha = findViewById(R.id.tvFecha);
         btnVolver = findViewById(R.id.btnVolver);
 
         tvNombre.setText(getIntent().getStringExtra("nombre"));
         tvAsignatura.setText(getIntent().getStringExtra("asignatura"));
         tvPrioridad.setText(getIntent().getStringExtra("prioridad"));
         tvPomodoros.setText(String.valueOf(getIntent().getIntExtra("pomodoros", 0)));
-
+        tvFecha.setText(getIntent().getStringExtra("fecha"));
         btnVolver.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
