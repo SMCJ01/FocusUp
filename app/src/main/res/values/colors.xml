@@ -2,6 +2,6 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="rojo">#E53935</color>
-    <color name="rojo_oscuro">#B71C1C</color>
+    <color name="rojo">#020423</color>
+    <color name="rojo_oscuro">#0CD3E9</color>
 </resources>
