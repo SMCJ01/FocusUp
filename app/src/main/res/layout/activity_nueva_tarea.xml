@@ -84,6 +84,20 @@
         android:hint="@string/hint_pomodoros"
         android:inputType="number" />
 
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/lbl_fecha_limite" />
+
+    <EditText
+        android:id="@+id/etFechaLimite"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:focusable="false"
+        android:hint="@string/hint_fecha_limite"
+        android:inputType="none" />
+
     <Switch
         android:id="@+id/swRecordatorio"
         android:layout_width="match_parent"

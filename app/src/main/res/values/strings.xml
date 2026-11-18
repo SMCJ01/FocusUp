@@ -77,4 +77,5 @@
     <string name="error_asignatura">Selecciona una asignatura</string>
     <string name="error_prioridad">Selecciona la prioridad</string>
     <string name="lbl_fecha_limite">Fecha límite</string>
+    <string name="hint_fecha_limite">Toca para elegir la fecha</string>
 </resources>
