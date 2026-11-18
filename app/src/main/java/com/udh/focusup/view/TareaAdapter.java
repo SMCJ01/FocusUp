@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.udh.focusup.R;
 import com.udh.focusup.model.Tarea;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class TareaAdapter extends RecyclerView.Adapter<TareaAdapter.ViewHolder> {
@@ -19,12 +20,17 @@ public class TareaAdapter extends RecyclerView.Adapter<TareaAdapter.ViewHolder> 
         void onItemClick(Tarea tarea);
     }
 
-    private final List<Tarea> lista;
+    private final List<Tarea> lista = new ArrayList<>();
     private final OnItemClickListener listener;
 
-    public TareaAdapter(List<Tarea> lista, OnItemClickListener listener) {
-        this.lista = lista;
+    public TareaAdapter(OnItemClickListener listener) {
         this.listener = listener;
+    }
+
+    public void actualizar(List<Tarea> nuevas) {
+        lista.clear();
+        lista.addAll(nuevas);
+        notifyDataSetChanged();
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
