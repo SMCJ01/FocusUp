@@ -51,6 +51,9 @@
     <string name="lbl_prioridad">Prioridad</string>
     <string name="lbl_pomodoros">Pomodoros</string>
     <string name="btn_volver">Volver</string>
+    <string name="btn_editar">Editar</string>
+    <string name="titulo_editar_tarea">Editar tarea</string>
+    <string name="msg_tarea_actualizada">Tarea actualizada</string>
     <string name="btn_eliminar">Eliminar</string>
     <string name="titulo_eliminar">Eliminar tarea</string>
     <string name="msg_confirmar_eliminar">¿Seguro que quieres eliminar esta tarea?</string>

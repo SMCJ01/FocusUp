@@ -1,5 +1,6 @@
 package com.udh.focusup.controller;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -16,7 +17,7 @@ import com.udh.focusup.model.Tarea;
 public class DetalleTareaActivity extends AppCompatActivity {
 
     TextView tvNombre, tvAsignatura, tvPrioridad, tvPomodoros, tvFecha;
-    Button btnVolver, btnEliminar;
+    Button btnVolver, btnEditar, btnEliminar;
 
     private TareaRepositorio repositorio;
     private Tarea tarea;
@@ -36,12 +37,22 @@ public class DetalleTareaActivity extends AppCompatActivity {
         tvPomodoros = findViewById(R.id.tvPomodoros);
         tvFecha = findViewById(R.id.tvFecha);
         btnVolver = findViewById(R.id.btnVolver);
+        btnEditar = findViewById(R.id.btnEditar);
         btnEliminar = findViewById(R.id.btnEliminar);
 
         btnVolver.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 finish();
+            }
+        });
+
+        btnEditar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(DetalleTareaActivity.this, NuevaTareaActivity.class);
+                intent.putExtra("id", idTarea);
+                startActivity(intent);
             }
         });
 

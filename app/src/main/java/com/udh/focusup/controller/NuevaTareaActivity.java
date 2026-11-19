@@ -8,6 +8,7 @@ import android.widget.EditText;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.Switch;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -29,7 +30,10 @@ public class NuevaTareaActivity extends AppCompatActivity {
     Switch swRecordatorio;
     Button btnGuardar;
 
+    TextView tvTitulo;
+
     private TareaRepositorio repositorio;
+    private Tarea tareaEditada;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,6 +41,7 @@ public class NuevaTareaActivity extends AppCompatActivity {
         setContentView(R.layout.activity_nueva_tarea);
 
         repositorio = new TareaRepositorio(this);
+        tvTitulo = findViewById(R.id.tvTituloNuevaTarea);
 
         etNombreTarea = findViewById(R.id.etNombreTarea);
         spAsignatura = findViewById(R.id.spAsignatura);
@@ -57,6 +62,41 @@ public class NuevaTareaActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 guardar();
+            }
+        });
+
+        int id = getIntent().getIntExtra("id", 0);
+        if (id > 0) {
+            cargarParaEditar(id);
+        }
+    }
+
+    private void cargarParaEditar(int id) {
+        tvTitulo.setText(R.string.titulo_editar_tarea);
+        btnGuardar.setEnabled(false);
+        repositorio.buscar(id, new TareaRepositorio.Callback<Tarea>() {
+            @Override
+            public void onExito(Tarea t) {
+                tareaEditada = t;
+                etNombreTarea.setText(t.getNombre());
+                etPomodoros.setText(String.valueOf(t.getPomodoros()));
+                etFechaLimite.setText(t.getFechaLimite());
+                for (int i = 0; i < spAsignatura.getCount(); i++) {
+                    if (spAsignatura.getItemAtPosition(i).toString().equals(t.getAsignatura())) {
+                        spAsignatura.setSelection(i);
+                        break;
+                    }
+                }
+                if ("Alta".equals(t.getPrioridad())) rgPrioridad.check(R.id.rbAlta);
+                else if ("Media".equals(t.getPrioridad())) rgPrioridad.check(R.id.rbMedia);
+                else if ("Baja".equals(t.getPrioridad())) rgPrioridad.check(R.id.rbBaja);
+                btnGuardar.setEnabled(true);
+            }
+
+            @Override
+            public void onError(String mensaje) {
+                Toast.makeText(NuevaTareaActivity.this, mensaje, Toast.LENGTH_SHORT).show();
+                finish();
             }
         });
     }
@@ -104,10 +144,33 @@ public class NuevaTareaActivity extends AppCompatActivity {
             return;
         }
 
+        btnGuardar.setEnabled(false);
+
+        if (tareaEditada != null) {
+            tareaEditada.setNombre(nombre);
+            tareaEditada.setAsignatura(asignatura);
+            tareaEditada.setPrioridad(prioridad);
+            tareaEditada.setPomodoros(TareaReglas.convertirPomodoros(pomodoros));
+            tareaEditada.setFechaLimite(fecha);
+            repositorio.actualizar(tareaEditada, new TareaRepositorio.Callback<Integer>() {
+                @Override
+                public void onExito(Integer filas) {
+                    Toast.makeText(NuevaTareaActivity.this, R.string.msg_tarea_actualizada, Toast.LENGTH_SHORT).show();
+                    finish();
+                }
+
+                @Override
+                public void onError(String mensaje) {
+                    btnGuardar.setEnabled(true);
+                    Toast.makeText(NuevaTareaActivity.this, mensaje, Toast.LENGTH_LONG).show();
+                }
+            });
+            return;
+        }
+
         Tarea tarea = new Tarea(nombre, asignatura, prioridad,
                 TareaReglas.convertirPomodoros(pomodoros), fecha);
 
-        btnGuardar.setEnabled(false);
         repositorio.guardar(tarea, new TareaRepositorio.Callback<Long>() {
             @Override
             public void onExito(Long id) {
