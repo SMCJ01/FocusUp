@@ -6,6 +6,7 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.udh.focusup.R;
@@ -15,7 +16,7 @@ import com.udh.focusup.model.Tarea;
 public class DetalleTareaActivity extends AppCompatActivity {
 
     TextView tvNombre, tvAsignatura, tvPrioridad, tvPomodoros, tvFecha;
-    Button btnVolver;
+    Button btnVolver, btnEliminar;
 
     private TareaRepositorio repositorio;
     private Tarea tarea;
@@ -35,11 +36,46 @@ public class DetalleTareaActivity extends AppCompatActivity {
         tvPomodoros = findViewById(R.id.tvPomodoros);
         tvFecha = findViewById(R.id.tvFecha);
         btnVolver = findViewById(R.id.btnVolver);
+        btnEliminar = findViewById(R.id.btnEliminar);
 
         btnVolver.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 finish();
+            }
+        });
+
+        btnEliminar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                confirmarEliminar();
+            }
+        });
+    }
+
+    private void confirmarEliminar() {
+        if (tarea == null) return;
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.titulo_eliminar)
+                .setMessage(R.string.msg_confirmar_eliminar)
+                .setPositiveButton(R.string.btn_eliminar, (dialogo, which) -> eliminar())
+                .setNegativeButton(R.string.btn_cancelar, null)
+                .show();
+    }
+
+    private void eliminar() {
+        btnEliminar.setEnabled(false);
+        repositorio.eliminar(tarea, new TareaRepositorio.Callback<Integer>() {
+            @Override
+            public void onExito(Integer filas) {
+                Toast.makeText(DetalleTareaActivity.this, R.string.msg_tarea_eliminada, Toast.LENGTH_SHORT).show();
+                finish();
+            }
+
+            @Override
+            public void onError(String mensaje) {
+                btnEliminar.setEnabled(true);
+                Toast.makeText(DetalleTareaActivity.this, mensaje, Toast.LENGTH_LONG).show();
             }
         });
     }
