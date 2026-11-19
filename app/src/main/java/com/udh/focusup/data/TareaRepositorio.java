@@ -51,4 +51,45 @@ public class TareaRepositorio {
             }
         });
     }
+
+    public void buscar(int id, Callback<Tarea> callback) {
+        hilos.execute(() -> {
+            try {
+                Tarea tarea = dao.buscarPorId(id);
+                if (tarea == null) {
+                    principal.post(() -> callback.onError("La tarea ya no existe"));
+                    return;
+                }
+                principal.post(() -> callback.onExito(tarea));
+            } catch (Exception e) {
+                principal.post(() -> callback.onError("No se pudo cargar la tarea"));
+            }
+        });
+    }
+
+    public void actualizar(Tarea tarea, Callback<Integer> callback) {
+        hilos.execute(() -> {
+            try {
+                if (dao.contarRepetidas(tarea.getNombre(), tarea.getAsignatura(), tarea.getId()) > 0) {
+                    principal.post(() -> callback.onError("Ya tienes una tarea con ese nombre en esta asignatura"));
+                    return;
+                }
+                int filas = dao.actualizar(tarea);
+                principal.post(() -> callback.onExito(filas));
+            } catch (Exception e) {
+                principal.post(() -> callback.onError("No se pudo actualizar la tarea"));
+            }
+        });
+    }
+
+    public void eliminar(Tarea tarea, Callback<Integer> callback) {
+        hilos.execute(() -> {
+            try {
+                int filas = dao.eliminar(tarea);
+                principal.post(() -> callback.onExito(filas));
+            } catch (Exception e) {
+                principal.post(() -> callback.onError("No se pudo eliminar la tarea"));
+            }
+        });
+    }
 }
