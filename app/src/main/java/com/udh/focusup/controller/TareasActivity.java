@@ -41,11 +41,6 @@ public class TareasActivity extends AppCompatActivity {
         adapter = new TareaAdapter(t -> {
             Intent intent = new Intent(TareasActivity.this, DetalleTareaActivity.class);
             intent.putExtra("id", t.getId());
-            intent.putExtra("nombre", t.getNombre());
-            intent.putExtra("asignatura", t.getAsignatura());
-            intent.putExtra("prioridad", t.getPrioridad());
-            intent.putExtra("pomodoros", t.getPomodoros());
-            intent.putExtra("fecha", t.getFechaLimite());
             startActivity(intent);
         });
         rv.setAdapter(adapter);
