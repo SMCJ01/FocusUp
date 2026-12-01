@@ -13,11 +13,14 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
 import com.udh.focusup.R;
+import com.udh.focusup.data.SesionUsuario;
 
 public class MainActivity extends AppCompatActivity {
 
     TextView tvBienvenida;
     Button btnMisTareas, btnNuevaTarea;
+
+    private SesionUsuario sesion;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,8 +34,8 @@ public class MainActivity extends AppCompatActivity {
         btnMisTareas = findViewById(R.id.btnMisTareas);
         btnNuevaTarea = findViewById(R.id.btnNuevaTarea);
 
-        String nombre = getIntent().getStringExtra("nombre");
-        tvBienvenida.setText(getString(R.string.bienvenido) + " " + nombre);
+        sesion = new SesionUsuario(this);
+        tvBienvenida.setText(getString(R.string.bienvenido) + " " + sesion.getNombre());
 
         btnMisTareas.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -67,6 +70,7 @@ public class MainActivity extends AppCompatActivity {
             Intent intent = new Intent(MainActivity.this, NuevaTareaActivity.class);
             startActivity(intent);
         } else if (item.getItemId() == R.id.menuCerrarSesion) {
+            sesion.cerrar();
             Intent intent = new Intent(MainActivity.this, LoginActivity.class);
             startActivity(intent);
             finish();

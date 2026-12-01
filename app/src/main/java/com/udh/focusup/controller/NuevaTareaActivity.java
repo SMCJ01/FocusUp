@@ -14,6 +14,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.udh.focusup.R;
+import com.udh.focusup.data.SesionUsuario;
 import com.udh.focusup.data.TareaRepositorio;
 import com.udh.focusup.logic.ResultadoValidacion;
 import com.udh.focusup.logic.ResultadoValidacion.Campo;
@@ -170,6 +171,7 @@ public class NuevaTareaActivity extends AppCompatActivity {
 
         Tarea tarea = new Tarea(nombre, asignatura, prioridad,
                 TareaReglas.convertirPomodoros(pomodoros), fecha);
+        tarea.setUsuarioId(new SesionUsuario(this).getIdUsuario());
 
         repositorio.guardar(tarea, new TareaRepositorio.Callback<Long>() {
             @Override

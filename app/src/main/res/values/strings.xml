@@ -4,8 +4,6 @@
     <string name="app_name">FocusUp</string>
 
     <string name="titulo_login">Iniciar sesión</string>
-    <string name="lbl_usuario">Usuario</string>
-    <string name="hint_usuario">Ingresa tu usuario</string>
     <string name="lbl_password">Contraseña</string>
     <string name="hint_password">Ingresa tu contraseña</string>
     <string name="btn_ingresar">Ingresar</string>
@@ -24,7 +22,7 @@
     <string name="rb_noche">Noche</string>
     <string name="cb_terminos">Acepto los términos y condiciones</string>
     <string name="btn_registrar">Registrar</string>
-    <string name="msg_registro_ok">Cuenta creada</string>
+    <string name="msg_registro_ok">Cuenta creada, ya puedes iniciar sesión</string>
 
     <string-array name="carreras">
         <item>Seleccione</item>

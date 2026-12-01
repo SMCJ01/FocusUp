@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.udh.focusup.R;
+import com.udh.focusup.data.SesionUsuario;
 import com.udh.focusup.data.TareaRepositorio;
 import com.udh.focusup.model.Tarea;
 import com.udh.focusup.view.TareaAdapter;
@@ -56,7 +57,7 @@ public class TareasActivity extends AppCompatActivity {
         pbCargando.setVisibility(View.VISIBLE);
         tvVacio.setVisibility(View.GONE);
 
-        repositorio.listar(new TareaRepositorio.Callback<List<Tarea>>() {
+        repositorio.listar(new SesionUsuario(this).getIdUsuario(), new TareaRepositorio.Callback<List<Tarea>>() {
             @Override
             public void onExito(List<Tarea> tareas) {
                 pbCargando.setVisibility(View.GONE);

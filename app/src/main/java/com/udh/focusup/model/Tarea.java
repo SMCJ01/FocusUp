@@ -2,13 +2,20 @@ package com.udh.focusup.model;
 
 import androidx.annotation.NonNull;
 import androidx.room.Entity;
+import androidx.room.ForeignKey;
+import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
-@Entity(tableName = "tareas")
+@Entity(tableName = "tareas",
+        foreignKeys = @ForeignKey(entity = Usuario.class, parentColumns = "id",
+                childColumns = "usuarioId", onDelete = ForeignKey.CASCADE),
+        indices = {@Index("usuarioId")})
 public class Tarea {
 
     @PrimaryKey(autoGenerate = true)
     private int id;
+
+    private int usuarioId;
 
     @NonNull
     private String nombre;
@@ -32,6 +39,9 @@ public class Tarea {
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
+
+    public int getUsuarioId() { return usuarioId; }
+    public void setUsuarioId(int usuarioId) { this.usuarioId = usuarioId; }
 
     @NonNull
     public String getNombre() { return nombre; }

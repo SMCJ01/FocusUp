@@ -22,12 +22,12 @@ public interface TareaDao {
     @Delete
     int eliminar(Tarea tarea);
 
-    @Query("SELECT * FROM tareas ORDER BY completada ASC, id DESC")
-    List<Tarea> listar();
+    @Query("SELECT * FROM tareas WHERE usuarioId = :usuarioId ORDER BY completada ASC, id DESC")
+    List<Tarea> listar(int usuarioId);
 
     @Query("SELECT * FROM tareas WHERE id = :id")
     Tarea buscarPorId(int id);
 
-    @Query("SELECT COUNT(*) FROM tareas WHERE LOWER(nombre) = LOWER(:nombre) AND asignatura = :asignatura AND id != :idExcluir")
-    int contarRepetidas(String nombre, String asignatura, int idExcluir);
+    @Query("SELECT COUNT(*) FROM tareas WHERE usuarioId = :usuarioId AND LOWER(nombre) = LOWER(:nombre) AND asignatura = :asignatura AND id != :idExcluir")
+    int contarRepetidas(int usuarioId, String nombre, String asignatura, int idExcluir);
 }
