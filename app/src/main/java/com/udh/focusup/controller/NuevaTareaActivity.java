@@ -7,7 +7,6 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
-import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -28,7 +27,6 @@ public class NuevaTareaActivity extends AppCompatActivity {
     EditText etNombreTarea, etPomodoros, etFechaLimite;
     Spinner spAsignatura;
     RadioGroup rgPrioridad;
-    Switch swRecordatorio;
     Button btnGuardar;
 
     TextView tvTitulo;
@@ -49,7 +47,6 @@ public class NuevaTareaActivity extends AppCompatActivity {
         rgPrioridad = findViewById(R.id.rgPrioridad);
         etPomodoros = findViewById(R.id.etPomodoros);
         etFechaLimite = findViewById(R.id.etFechaLimite);
-        swRecordatorio = findViewById(R.id.swRecordatorio);
         btnGuardar = findViewById(R.id.btnGuardar);
 
         etFechaLimite.setOnClickListener(new View.OnClickListener() {

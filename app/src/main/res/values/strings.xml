@@ -65,7 +65,6 @@
     <string name="rb_alta">Alta</string>
     <string name="rb_media">Media</string>
     <string name="rb_baja">Baja</string>
-    <string name="sw_recordatorio">Activar recordatorio</string>
     <string name="btn_guardar">Guardar</string>
     <string name="msg_tarea_guardada">Tarea guardada</string>
     <string name="msg_sin_tareas">Todavía no tienes tareas.
