@@ -1,0 +1,28 @@
+@startuml 12_modelo_datos
+skinparam shadowing false
+skinparam defaultFontName Arial
+hide circle
+hide empty members
+entity "usuarios" as U {
+  * id : INTEGER <<PK>>
+  --
+  * nombre : TEXT
+  * correo : TEXT <<UNIQUE>>
+  * passwordHash : TEXT
+  * carrera : TEXT
+  * turno : TEXT
+}
+entity "tareas" as T {
+  * id : INTEGER <<PK>>
+  --
+  * usuarioId : INTEGER <<FK>>
+  * nombre : TEXT
+  * asignatura : TEXT
+  * prioridad : TEXT
+  * pomodoros : INTEGER
+  * pomodorosRealizados : INTEGER
+  * fechaLimite : TEXT
+  * completada : INTEGER
+}
+U ||--o{ T : registra
+@enduml

@@ -1,0 +1,17 @@
+@startuml 11_despliegue
+skinparam shadowing false
+skinparam defaultFontName Arial
+node "Teléfono Android (API 26 o superior)" as N {
+  artifact "FocusUp.apk" as APK
+  node "Almacenamiento privado de la app" {
+    database "focusup.db (SQLite con Room)" as BD
+    file "sesion.xml (SharedPreferences)" as SP
+  }
+}
+node "Computadora de desarrollo" as PC {
+  component "Android Studio" as AS
+}
+AS --> APK : compila e instala
+APK --> BD : lee y escribe
+APK --> SP : guarda la sesión
+@enduml

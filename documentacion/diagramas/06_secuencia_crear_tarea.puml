@@ -1,0 +1,35 @@
+@startuml 06_secuencia_crear_tarea
+skinparam shadowing false
+skinparam defaultFontName Arial
+autonumber
+actor Estudiante
+boundary "activity_nueva_tarea.xml" as V
+control "NuevaTareaActivity" as C
+participant "TareaReglas" as R
+participant "TareaRepositorio" as REP
+participant "TareaDao" as DAO
+database "focusup.db" as BD
+Estudiante -> V : completa la tarea y pulsa Guardar
+V -> C : onClick()
+C -> R : validar(nombre, asignatura, prioridad, pomodoros, fecha, hoy)
+R --> C : ResultadoValidacion
+alt hay errores
+  C --> V : setError() en cada campo o Toast
+else datos válidos
+  C -> C : new Tarea(...) y setUsuarioId(id de la sesión)
+  C -> REP : guardar(tarea, callback)
+  REP -> DAO : contarRepetidas(usuarioId, nombre, asignatura, 0)
+  DAO -> BD : SELECT COUNT(*) FROM tareas
+  BD --> DAO : cantidad
+  alt nombre repetido en la asignatura
+    REP --> C : onError(Ya tienes una tarea con ese nombre en esta asignatura)
+    C --> V : Toast con el error
+  else no está repetida
+    REP -> DAO : insertar(tarea)
+    DAO -> BD : INSERT INTO tareas
+    BD --> DAO : id
+    REP --> C : onExito(id)
+    C --> V : Toast Tarea guardada y cierra el formulario
+  end
+end
+@enduml

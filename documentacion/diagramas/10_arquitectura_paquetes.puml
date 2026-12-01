@@ -1,0 +1,44 @@
+@startuml 10_arquitectura_paquetes
+skinparam shadowing false
+skinparam defaultFontName Arial
+package "com.udh.focusup" {
+  package "controller (Controlador)" as C {
+    [LoginActivity]
+    [RegistroActivity]
+    [MainActivity]
+    [TareasActivity]
+    [NuevaTareaActivity]
+    [DetalleTareaActivity]
+    [TemporizadorActivity]
+  }
+  package "view (Vista)" as V {
+    [TareaAdapter]
+    [Layouts XML]
+  }
+  package "model (Modelo)" as M {
+    [Usuario]
+    [Tarea]
+  }
+  package "logic (Reglas de negocio)" as L {
+    [UsuarioReglas]
+    [TareaReglas]
+    [PomodoroReglas]
+    [ResultadoValidacion]
+  }
+  package "data (Acceso a datos)" as D {
+    [UsuarioRepositorio]
+    [TareaRepositorio]
+    [SesionUsuario]
+    [UsuarioDao]
+    [TareaDao]
+    [FocusUpDatabase]
+  }
+}
+database "focusup.db (SQLite)" as BD
+C ..> V : usa
+C ..> L : valida
+C ..> D : pide datos
+D ..> M : guarda y lee
+L ..> M
+D ..> BD : Room
+@enduml

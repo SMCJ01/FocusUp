@@ -1,0 +1,133 @@
+@startuml 02_clases
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+hide empty members
+
+package model {
+  class Usuario <<Entity>> {
+    - id : int
+    - nombre : String
+    - correo : String
+    - passwordHash : String
+    - carrera : String
+    - turno : String
+    + Usuario(nombre, correo, passwordHash, carrera, turno)
+    + getId() : int
+    + getNombre() : String
+    + getCorreo() : String
+    + getPasswordHash() : String
+  }
+  class Tarea <<Entity>> {
+    - id : int
+    - usuarioId : int
+    - nombre : String
+    - asignatura : String
+    - prioridad : String
+    - pomodoros : int
+    - pomodorosRealizados : int
+    - fechaLimite : String
+    - completada : boolean
+    + Tarea(nombre, asignatura, prioridad, pomodoros, fechaLimite)
+    + getPomodorosRealizados() : int
+    + setPomodorosRealizados(n : int) : void
+    + isCompletada() : boolean
+    + setCompletada(c : boolean) : void
+  }
+}
+
+package logic {
+  class UsuarioReglas {
+    + {static} MIN_PASSWORD : int = 6
+    + {static} validarRegistro(nombre, correo, password, carrera, turno, aceptoTerminos) : String
+    + {static} validarIngreso(correo, password) : String
+    + {static} normalizarCorreo(correo) : String
+    + {static} cifrar(password) : String
+  }
+  class TareaReglas {
+    + {static} MIN_POMODOROS : int = 1
+    + {static} MAX_POMODOROS : int = 12
+    + {static} validar(nombre, asignatura, prioridad, pomodoros, fecha, hoy) : ResultadoValidacion
+    + {static} convertirPomodoros(texto) : Integer
+    + {static} convertirFecha(texto) : LocalDate
+  }
+  class ResultadoValidacion {
+    - errores : Map<Campo, String>
+    + esValido() : boolean
+    + getError(campo : Campo) : String
+    + tieneError(campo : Campo) : boolean
+  }
+  enum Campo {
+    NOMBRE
+    ASIGNATURA
+    PRIORIDAD
+    POMODOROS
+    FECHA
+  }
+  class PomodoroReglas {
+    + {static} DURACIONES_MINUTOS : int[]
+    + {static} DESCANSO_CORTO : int = 5
+    + {static} DESCANSO_LARGO : int = 15
+    + {static} minutosDeDescanso(completados : int) : int
+    + {static} formatear(ms : long) : String
+  }
+}
+
+package data {
+  abstract class FocusUpDatabase <<Database>> {
+    - {static} instancia : FocusUpDatabase
+    + {abstract} usuarioDao() : UsuarioDao
+    + {abstract} tareaDao() : TareaDao
+    + {static} getInstancia(context) : FocusUpDatabase
+  }
+  interface UsuarioDao <<Dao>> {
+    + insertar(usuario : Usuario) : long
+    + buscarPorCorreo(correo : String) : Usuario
+    + contarPorCorreo(correo : String) : int
+  }
+  interface TareaDao <<Dao>> {
+    + insertar(tarea : Tarea) : long
+    + actualizar(tarea : Tarea) : int
+    + eliminar(tarea : Tarea) : int
+    + listar(usuarioId : int) : List<Tarea>
+    + buscarPorId(id : int) : Tarea
+    + contarRepetidas(usuarioId, nombre, asignatura, idExcluir) : int
+  }
+  class UsuarioRepositorio {
+    - dao : UsuarioDao
+    + registrar(nombre, correo, password, carrera, turno, callback) : void
+    + iniciarSesion(correo, password, callback) : void
+  }
+  class TareaRepositorio {
+    - dao : TareaDao
+    + listar(usuarioId, callback) : void
+    + guardar(tarea, callback) : void
+    + buscar(id, callback) : void
+    + actualizar(tarea, callback) : void
+    + cambiarEstado(tarea, completada, callback) : void
+    + sumarPomodoro(tarea, callback) : void
+    + eliminar(tarea, callback) : void
+  }
+  class SesionUsuario {
+    + abrir(usuario : Usuario) : void
+    + cerrar() : void
+    + estaAbierta() : boolean
+    + getIdUsuario() : int
+    + getNombre() : String
+  }
+}
+
+Usuario "1" *-- "0..*" Tarea : tiene >
+ResultadoValidacion +-- Campo
+TareaReglas ..> ResultadoValidacion : crea
+FocusUpDatabase "1" o-- "1" UsuarioDao
+FocusUpDatabase "1" o-- "1" TareaDao
+UsuarioRepositorio --> "1" UsuarioDao
+TareaRepositorio --> "1" TareaDao
+UsuarioRepositorio ..> UsuarioReglas
+UsuarioDao ..> Usuario
+TareaDao ..> Tarea
+SesionUsuario ..> Usuario
+Tarea -[hidden]down-> PomodoroReglas
+Usuario -[hidden]down-> UsuarioReglas
+@enduml

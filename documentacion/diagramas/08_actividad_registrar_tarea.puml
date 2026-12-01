@@ -1,0 +1,30 @@
+@startuml 08_actividad_registrar_tarea
+skinparam shadowing false
+skinparam defaultFontName Arial
+|Estudiante|
+start
+:Abrir el formulario Nueva tarea;
+repeat
+  :Ingresar nombre, asignatura, prioridad,
+  pomodoros estimados y fecha límite;
+  :Pulsar Guardar;
+  |Sistema|
+  :Validar los datos con TareaReglas;
+  backward:Marcar los campos con error;
+repeat while (¿Hay campos vacíos o fuera de rango?) is (sí) not (no)
+:Buscar una tarea del usuario con el
+mismo nombre y asignatura;
+if (¿La tarea ya existe?) then (sí)
+  :Mostrar que la tarea está repetida;
+  |Estudiante|
+  :Cambiar el nombre o la asignatura;
+  stop
+else (no)
+  |Sistema|
+  :Guardar la tarea como pendiente;
+  :Mostrar Tarea guardada;
+  |Estudiante|
+  :Ver la tarea en Mis tareas;
+  stop
+endif
+@enduml
