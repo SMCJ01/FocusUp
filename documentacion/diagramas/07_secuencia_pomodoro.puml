@@ -1,0 +1,36 @@
+@startuml 07_secuencia_pomodoro
+skinparam shadowing false
+skinparam defaultFontName Arial
+autonumber
+actor Estudiante
+boundary "activity_temporizador.xml" as V
+control "TemporizadorActivity" as C
+participant "CountDownTimer" as T
+participant "PomodoroReglas" as R
+participant "TareaRepositorio" as REP
+participant "TareaDao" as DAO
+database "focusup.db" as BD
+Estudiante -> V : elige la duración y pulsa Iniciar
+V -> C : onClick()
+C -> T : start()
+loop cada 250 ms
+  T -> C : onTick(faltan)
+  C -> R : formatear(faltan)
+  R --> C : mm:ss
+  C --> V : actualiza el tiempo
+end
+opt el estudiante pulsa Pausar o Detener
+  C -> T : cancel()
+  C --> V : muestra Reanudar o reinicia sin contar el pomodoro
+end
+T -> C : onFinish()
+C -> REP : sumarPomodoro(tarea, callback)
+REP -> DAO : actualizar(tarea)
+DAO -> BD : UPDATE tareas SET pomodorosRealizados = n + 1
+BD --> DAO : filas
+REP --> C : onExito(filas)
+C --> V : Pomodoros realizados: n + 1 de m
+C -> R : minutosDeDescanso(completados)
+R --> C : 5 o 15
+C -> T : start() del descanso
+@enduml

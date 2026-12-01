@@ -1,0 +1,74 @@
+@startuml 03_clases_controladores
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+hide empty members
+package controller {
+  class LoginActivity {
+    - repositorio : UsuarioRepositorio
+    - sesion : SesionUsuario
+    - ingresar() : void
+    - irAlInicio() : void
+  }
+  class RegistroActivity {
+    - repositorio : UsuarioRepositorio
+    - registrar() : void
+  }
+  class MainActivity {
+    - sesion : SesionUsuario
+    + onOptionsItemSelected(item) : boolean
+  }
+  class TareasActivity {
+    - repositorio : TareaRepositorio
+    - adapter : TareaAdapter
+    - cargar() : void
+  }
+  class NuevaTareaActivity {
+    - repositorio : TareaRepositorio
+    - tareaEditada : Tarea
+    - guardar() : void
+    - cargarParaEditar(id : int) : void
+  }
+  class DetalleTareaActivity {
+    - repositorio : TareaRepositorio
+    - tarea : Tarea
+    - cargar() : void
+    - cambiarEstado() : void
+    - eliminar() : void
+  }
+  class TemporizadorActivity {
+    - repositorio : TareaRepositorio
+    - contador : CountDownTimer
+    - iniciar() : void
+    - pausar() : void
+    - detener() : void
+    - terminarPomodoro() : void
+  }
+}
+package view {
+  class TareaAdapter {
+    - lista : List<Tarea>
+    + actualizar(nuevas : List<Tarea>) : void
+  }
+}
+package data {
+  class UsuarioRepositorio
+  class TareaRepositorio
+  class SesionUsuario
+}
+LoginActivity --> UsuarioRepositorio
+LoginActivity --> SesionUsuario
+RegistroActivity --> UsuarioRepositorio
+MainActivity --> SesionUsuario
+TareasActivity --> TareaRepositorio
+TareasActivity --> TareaAdapter
+NuevaTareaActivity --> TareaRepositorio
+DetalleTareaActivity --> TareaRepositorio
+TemporizadorActivity --> TareaRepositorio
+LoginActivity ..> MainActivity : abre
+MainActivity ..> TareasActivity : abre
+MainActivity ..> NuevaTareaActivity : abre
+TareasActivity ..> DetalleTareaActivity : abre
+DetalleTareaActivity ..> NuevaTareaActivity : editar
+DetalleTareaActivity ..> TemporizadorActivity : abre
+@enduml

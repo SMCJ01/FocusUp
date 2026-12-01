@@ -1,0 +1,36 @@
+@startuml 04_secuencia_registro
+skinparam shadowing false
+skinparam defaultFontName Arial
+autonumber
+actor Estudiante
+boundary "activity_registro.xml" as V
+control "RegistroActivity" as C
+participant "UsuarioReglas" as R
+participant "UsuarioRepositorio" as REP
+participant "UsuarioDao" as DAO
+database "focusup.db" as BD
+Estudiante -> V : completa el formulario y pulsa Registrar
+V -> C : onClick()
+C -> R : validarRegistro(nombre, correo, password, carrera, turno, terminos)
+R --> C : mensaje de error o null
+alt datos incorrectos
+  C --> V : Toast con el error
+else datos correctos
+  C -> REP : registrar(nombre, correo, password, carrera, turno, callback)
+  REP -> DAO : contarPorCorreo(correo)
+  DAO -> BD : SELECT COUNT(*) FROM usuarios
+  BD --> DAO : cantidad
+  alt el correo ya existe
+    REP --> C : onError(Ya existe una cuenta con ese correo)
+    C --> V : Toast con el error
+  else correo libre
+    REP -> R : cifrar(password)
+    R --> REP : hash SHA-256
+    REP -> DAO : insertar(usuario)
+    DAO -> BD : INSERT INTO usuarios
+    BD --> DAO : id
+    REP --> C : onExito(usuario)
+    C --> V : Toast Cuenta creada y vuelve al login
+  end
+end
+@enduml

@@ -1,0 +1,29 @@
+@startuml 09_actividad_pomodoro
+skinparam shadowing false
+skinparam defaultFontName Arial
+|Estudiante|
+start
+:Abrir una tarea pendiente;
+:Pulsar Iniciar pomodoro;
+:Elegir la duración (25, 15 o 5 min);
+:Pulsar Iniciar;
+|Sistema|
+repeat
+  :Descontar el tiempo y mostrarlo;
+  if (¿El estudiante pulsó Detener?) then (sí)
+    :Reiniciar el contador sin contar el pomodoro;
+    stop
+  else (no)
+  endif
+repeat while (¿El tiempo llegó a 00:00?) is (no) not (sí)
+:Sumar un pomodoro realizado a la tarea;
+if (¿Van 4 pomodoros en la sesión?) then (sí)
+  :Iniciar descanso largo de 15 minutos;
+else (no)
+  :Iniciar descanso corto de 5 minutos;
+endif
+:Avisar que el descanso terminó;
+|Estudiante|
+:Iniciar otro pomodoro o salir;
+stop
+@enduml
