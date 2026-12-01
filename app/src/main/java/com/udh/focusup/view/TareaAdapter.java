@@ -34,13 +34,14 @@ public class TareaAdapter extends RecyclerView.Adapter<TareaAdapter.ViewHolder> 
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
-        TextView tvNombre, tvAsignatura, tvPrioridad;
+        TextView tvNombre, tvAsignatura, tvPrioridad, tvEstado;
 
         public ViewHolder(View itemView) {
             super(itemView);
             tvNombre = itemView.findViewById(R.id.tvNombre);
             tvAsignatura = itemView.findViewById(R.id.tvAsignatura);
             tvPrioridad = itemView.findViewById(R.id.tvPrioridad);
+            tvEstado = itemView.findViewById(R.id.tvEstado);
         }
     }
 
@@ -58,6 +59,7 @@ public class TareaAdapter extends RecyclerView.Adapter<TareaAdapter.ViewHolder> 
         holder.tvNombre.setText(t.getNombre());
         holder.tvAsignatura.setText(t.getAsignatura());
         holder.tvPrioridad.setText("Prioridad: " + t.getPrioridad());
+        holder.tvEstado.setText(t.isCompletada() ? R.string.estado_completada : R.string.estado_pendiente);
 
         holder.itemView.setOnClickListener(v -> listener.onItemClick(t));
     }

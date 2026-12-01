@@ -57,6 +57,13 @@
     <string name="msg_confirmar_eliminar">¿Seguro que quieres eliminar esta tarea?</string>
     <string name="msg_tarea_eliminada">Tarea eliminada</string>
     <string name="btn_cancelar">Cancelar</string>
+    <string name="lbl_estado">Estado</string>
+    <string name="estado_pendiente">Pendiente</string>
+    <string name="estado_completada">Completada</string>
+    <string name="btn_completar">Marcar como completada</string>
+    <string name="btn_reabrir">Marcar como pendiente</string>
+    <string name="msg_tarea_completada">Tarea completada</string>
+    <string name="msg_tarea_reabierta">La tarea volvió a pendiente</string>
 
     <string name="titulo_nueva_tarea">Nueva tarea</string>
     <string name="lbl_nombre_tarea">Nombre de la tarea</string>

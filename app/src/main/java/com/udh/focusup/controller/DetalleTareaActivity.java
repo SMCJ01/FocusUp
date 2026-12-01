@@ -16,8 +16,8 @@ import com.udh.focusup.model.Tarea;
 
 public class DetalleTareaActivity extends AppCompatActivity {
 
-    TextView tvNombre, tvAsignatura, tvPrioridad, tvPomodoros, tvFecha;
-    Button btnVolver, btnEditar, btnEliminar;
+    TextView tvNombre, tvAsignatura, tvPrioridad, tvPomodoros, tvFecha, tvEstado;
+    Button btnVolver, btnEditar, btnEliminar, btnCompletar;
 
     private TareaRepositorio repositorio;
     private Tarea tarea;
@@ -36,6 +36,8 @@ public class DetalleTareaActivity extends AppCompatActivity {
         tvPrioridad = findViewById(R.id.tvPrioridad);
         tvPomodoros = findViewById(R.id.tvPomodoros);
         tvFecha = findViewById(R.id.tvFecha);
+        tvEstado = findViewById(R.id.tvEstado);
+        btnCompletar = findViewById(R.id.btnCompletar);
         btnVolver = findViewById(R.id.btnVolver);
         btnEditar = findViewById(R.id.btnEditar);
         btnEliminar = findViewById(R.id.btnEliminar);
@@ -56,6 +58,13 @@ public class DetalleTareaActivity extends AppCompatActivity {
             }
         });
 
+        btnCompletar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                cambiarEstado();
+            }
+        });
+
         btnEliminar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -72,6 +81,33 @@ public class DetalleTareaActivity extends AppCompatActivity {
                 .setPositiveButton(R.string.btn_eliminar, (dialogo, which) -> eliminar())
                 .setNegativeButton(R.string.btn_cancelar, null)
                 .show();
+    }
+
+    private void cambiarEstado() {
+        if (tarea == null) return;
+        boolean completar = !tarea.isCompletada();
+        btnCompletar.setEnabled(false);
+        repositorio.cambiarEstado(tarea, completar, new TareaRepositorio.Callback<Integer>() {
+            @Override
+            public void onExito(Integer filas) {
+                btnCompletar.setEnabled(true);
+                mostrarEstado();
+                Toast.makeText(DetalleTareaActivity.this,
+                        completar ? R.string.msg_tarea_completada : R.string.msg_tarea_reabierta,
+                        Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onError(String mensaje) {
+                btnCompletar.setEnabled(true);
+                Toast.makeText(DetalleTareaActivity.this, mensaje, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private void mostrarEstado() {
+        tvEstado.setText(tarea.isCompletada() ? R.string.estado_completada : R.string.estado_pendiente);
+        btnCompletar.setText(tarea.isCompletada() ? R.string.btn_reabrir : R.string.btn_completar);
     }
 
     private void eliminar() {
@@ -107,6 +143,7 @@ public class DetalleTareaActivity extends AppCompatActivity {
                 tvPrioridad.setText(t.getPrioridad());
                 tvPomodoros.setText(String.valueOf(t.getPomodoros()));
                 tvFecha.setText(t.getFechaLimite());
+                mostrarEstado();
             }
 
             @Override

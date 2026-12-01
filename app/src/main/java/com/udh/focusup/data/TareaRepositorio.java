@@ -82,6 +82,19 @@ public class TareaRepositorio {
         });
     }
 
+    public void cambiarEstado(Tarea tarea, boolean completada, Callback<Integer> callback) {
+        hilos.execute(() -> {
+            try {
+                tarea.setCompletada(completada);
+                int filas = dao.actualizar(tarea);
+                principal.post(() -> callback.onExito(filas));
+            } catch (Exception e) {
+                tarea.setCompletada(!completada);
+                principal.post(() -> callback.onError("No se pudo cambiar el estado de la tarea"));
+            }
+        });
+    }
+
     public void eliminar(Tarea tarea, Callback<Integer> callback) {
         hilos.execute(() -> {
             try {
