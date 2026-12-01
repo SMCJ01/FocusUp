@@ -19,14 +19,14 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/lbl_usuario" />
+        android:text="@string/lbl_correo" />
 
     <EditText
-        android:id="@+id/etUsuario"
+        android:id="@+id/etCorreo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="@string/hint_usuario"
-        android:inputType="text" />
+        android:hint="@string/hint_correo"
+        android:inputType="textEmailAddress" />
 
     <TextView
         android:layout_width="wrap_content"
