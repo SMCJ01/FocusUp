@@ -1,54 +1,72 @@
-# FocusUp - Hito 1
+# FocusUp
 
-Aplicación Android para organizar el tiempo de estudio con la técnica Pomodoro.
+Aplicación Android para organizar las tareas de estudio y trabajar en ellas con la técnica Pomodoro.
 
 - **Curso:** Desarrollo de Aplicaciones Móviles - Universidad de Huánuco
 - **Docente:** Mg. Omar Sulca Correa
 - **Estudiante:** Solorzano Moya, Crilmer Juan
 
-En este hito están las pantallas, los formularios, una lista de ejemplo con RecyclerView y la navegación entre activities. Todavía no tiene base de datos.
+## Módulos
 
-## Activities
-
-| Activity | Descripción |
+| Módulo | Qué hace |
 |---|---|
-| LoginActivity | Pantalla de inicio. Pide usuario y contraseña y envía el usuario a MainActivity con putExtra |
-| RegistroActivity | Formulario de registro (EditText, Spinner, RadioButton, CheckBox y Button) |
-| MainActivity | Pantalla principal con Toolbar y menú de opciones |
-| TareasActivity | Lista de tareas con RecyclerView (5 tareas de ejemplo) |
-| DetalleTareaActivity | Muestra los datos de la tarea seleccionada |
-| NuevaTareaActivity | Formulario de nueva tarea (EditText, Spinner, RadioButton, Switch y Button) |
+| Usuarios | Registro de cuenta, inicio de sesión con contraseña cifrada (SHA-256), sesión recordada y cierre de sesión |
+| Tareas | Registrar, listar, ver detalle, editar y eliminar tareas. Cada usuario ve solo las suyas |
+| Seguimiento | Marcar una tarea como completada o devolverla a pendiente |
+| Temporizador | Pomodoros de 25, 15 o 5 minutos con pausa, descansos automáticos y conteo de pomodoros realizados |
 
-## Navegación
+## Tecnologías
 
-- Login → Registro (botón Crear cuenta)
-- Login → Inicio (botón Ingresar, envía el usuario con putExtra)
-- Inicio → Mis tareas / Nueva tarea (botones y menú)
-- Mis tareas → Detalle (al tocar una tarea, envía los datos con putExtra)
-- Menú → Cerrar sesión vuelve al Login
+- Java, Android Studio 2026.1.4, minSdk 26 (Android 8.0), compileSdk 37
+- Room 2.7.2 sobre SQLite
+- Arquitectura MVC con los paquetes `model`, `view`, `controller`, `logic` (reglas de negocio) y `data` (acceso a datos)
+- JUnit 4 (30 pruebas unitarias)
 
-El menú está en `res/menu/menu_principal.xml`.
+## Cómo ejecutar
 
-## Estructura MVC
+1. Clonar el repositorio y abrirlo en Android Studio.
+2. Esperar la sincronización de Gradle.
+3. Elegir un emulador o teléfono con Android 8.0 o superior y pulsar **Run**.
 
-- **model:** Tarea.java y DatosEjemplo.java (lista de ejemplo)
-- **view:** TareaAdapter.java y los layouts XML de `res/layout`
-- **controller:** las Activities
+También se puede instalar el APK publicado en la sección **Releases**.
+
+## Base de datos
+
+Los scripts están en `base_de_datos/`:
+
+- `01_estructura.sql`: tablas `usuarios` y `tareas`
+- `02_datos_ejemplo.sql`: usuarios y tareas de prueba
+
+Usuarios de prueba:
+
+| Correo | Contraseña |
+|---|---|
+| demo@udh.edu.pe | focus123 |
+| maria@udh.edu.pe | maria2026 |
+
+Los pasos para cargar los scripts en el emulador están en el Manual de Instalación y Uso.
+
+## Pruebas
+
+```
+gradlew testDebugUnitTest
+```
+
+## Documentación
+
+En la carpeta `documentacion/`:
+
+- Análisis y Diseño reformulado
+- Informe de Desarrollo y Pruebas
+- Manual de Instalación y Uso
+- `diagramas/`: diagramas UML (fuente `.puml` e imagen `.png`)
 
 ## Capturas
 
-| Login | Validación | Registro |
+| Inicio de sesión | Mis tareas | Detalle |
 |---|---|---|
-| ![](evidencias/capturas/01_login.png) | ![](evidencias/capturas/02_login_validacion.png) | ![](evidencias/capturas/03_registro.png) |
+| ![](evidencias/capturas/hito-final/01_login.png) | ![](evidencias/capturas/hito-final/04_lista.png) | ![](evidencias/capturas/hito-final/05_detalle.png) |
 
-| Registro enviado | Inicio | Menú |
+| Nueva tarea | Temporizador | Descanso |
 |---|---|---|
-| ![](evidencias/capturas/04_registro_enviado.png) | ![](evidencias/capturas/05_inicio.png) | ![](evidencias/capturas/06_menu.png) |
-
-| RecyclerView | Detalle | Validación nueva tarea |
-|---|---|---|
-| ![](evidencias/capturas/07_lista_tareas.png) | ![](evidencias/capturas/08_detalle_tarea.png) | ![](evidencias/capturas/09_nueva_tarea_validacion.png) |
-
-| Nueva tarea | Tarea guardada |
-|---|---|
-| ![](evidencias/capturas/10_nueva_tarea.png) | ![](evidencias/capturas/11_nueva_tarea_enviada.png) |
+| ![](evidencias/capturas/hito-final/14_tarea_llena.png) | ![](evidencias/capturas/hito-final/07_temporizador_corriendo.png) | ![](evidencias/capturas/hito-final/10_descanso.png) |
