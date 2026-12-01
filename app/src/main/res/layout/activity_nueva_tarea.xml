@@ -98,13 +98,6 @@
         android:hint="@string/hint_fecha_limite"
         android:inputType="none" />
 
-    <Switch
-        android:id="@+id/swRecordatorio"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="@string/sw_recordatorio" />
-
     <Button
         android:id="@+id/btnGuardar"
         android:layout_width="match_parent"

@@ -24,6 +24,7 @@ public class Tarea {
     @NonNull
     private String prioridad;
     private int pomodoros;
+    private int pomodorosRealizados;
     @NonNull
     private String fechaLimite;
     private boolean completada;
@@ -57,6 +58,9 @@ public class Tarea {
 
     public int getPomodoros() { return pomodoros; }
     public void setPomodoros(int pomodoros) { this.pomodoros = pomodoros; }
+
+    public int getPomodorosRealizados() { return pomodorosRealizados; }
+    public void setPomodorosRealizados(int pomodorosRealizados) { this.pomodorosRealizados = pomodorosRealizados; }
 
     @NonNull
     public String getFechaLimite() { return fechaLimite; }
