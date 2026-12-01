@@ -26,10 +26,10 @@ public class TareaRepositorio {
         dao = FocusUpDatabase.getInstancia(context).tareaDao();
     }
 
-    public void listar(Callback<List<Tarea>> callback) {
+    public void listar(int usuarioId, Callback<List<Tarea>> callback) {
         hilos.execute(() -> {
             try {
-                List<Tarea> lista = dao.listar();
+                List<Tarea> lista = dao.listar(usuarioId);
                 principal.post(() -> callback.onExito(lista));
             } catch (Exception e) {
                 principal.post(() -> callback.onError("No se pudieron cargar las tareas"));
@@ -40,7 +40,7 @@ public class TareaRepositorio {
     public void guardar(Tarea tarea, Callback<Long> callback) {
         hilos.execute(() -> {
             try {
-                if (dao.contarRepetidas(tarea.getNombre(), tarea.getAsignatura(), tarea.getId()) > 0) {
+                if (dao.contarRepetidas(tarea.getUsuarioId(), tarea.getNombre(), tarea.getAsignatura(), tarea.getId()) > 0) {
                     principal.post(() -> callback.onError("Ya tienes una tarea con ese nombre en esta asignatura"));
                     return;
                 }
@@ -70,7 +70,7 @@ public class TareaRepositorio {
     public void actualizar(Tarea tarea, Callback<Integer> callback) {
         hilos.execute(() -> {
             try {
-                if (dao.contarRepetidas(tarea.getNombre(), tarea.getAsignatura(), tarea.getId()) > 0) {
+                if (dao.contarRepetidas(tarea.getUsuarioId(), tarea.getNombre(), tarea.getAsignatura(), tarea.getId()) > 0) {
                     principal.post(() -> callback.onError("Ya tienes una tarea con ese nombre en esta asignatura"));
                     return;
                 }
