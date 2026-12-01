@@ -17,7 +17,7 @@ import com.udh.focusup.model.Tarea;
 public class DetalleTareaActivity extends AppCompatActivity {
 
     TextView tvNombre, tvAsignatura, tvPrioridad, tvPomodoros, tvFecha, tvEstado;
-    Button btnVolver, btnEditar, btnEliminar, btnCompletar;
+    Button btnVolver, btnEditar, btnEliminar, btnCompletar, btnPomodoro;
 
     private TareaRepositorio repositorio;
     private Tarea tarea;
@@ -38,6 +38,7 @@ public class DetalleTareaActivity extends AppCompatActivity {
         tvFecha = findViewById(R.id.tvFecha);
         tvEstado = findViewById(R.id.tvEstado);
         btnCompletar = findViewById(R.id.btnCompletar);
+        btnPomodoro = findViewById(R.id.btnPomodoro);
         btnVolver = findViewById(R.id.btnVolver);
         btnEditar = findViewById(R.id.btnEditar);
         btnEliminar = findViewById(R.id.btnEliminar);
@@ -53,6 +54,15 @@ public class DetalleTareaActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(DetalleTareaActivity.this, NuevaTareaActivity.class);
+                intent.putExtra("id", idTarea);
+                startActivity(intent);
+            }
+        });
+
+        btnPomodoro.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(DetalleTareaActivity.this, TemporizadorActivity.class);
                 intent.putExtra("id", idTarea);
                 startActivity(intent);
             }
@@ -108,6 +118,7 @@ public class DetalleTareaActivity extends AppCompatActivity {
     private void mostrarEstado() {
         tvEstado.setText(tarea.isCompletada() ? R.string.estado_completada : R.string.estado_pendiente);
         btnCompletar.setText(tarea.isCompletada() ? R.string.btn_reabrir : R.string.btn_completar);
+        btnPomodoro.setEnabled(!tarea.isCompletada());
     }
 
     private void eliminar() {
@@ -141,7 +152,8 @@ public class DetalleTareaActivity extends AppCompatActivity {
                 tvNombre.setText(t.getNombre());
                 tvAsignatura.setText(t.getAsignatura());
                 tvPrioridad.setText(t.getPrioridad());
-                tvPomodoros.setText(String.valueOf(t.getPomodoros()));
+                tvPomodoros.setText(getString(R.string.pomodoros_detalle,
+                        t.getPomodorosRealizados(), t.getPomodoros()));
                 tvFecha.setText(t.getFechaLimite());
                 mostrarEstado();
             }

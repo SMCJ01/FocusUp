@@ -95,6 +95,19 @@ public class TareaRepositorio {
         });
     }
 
+    public void sumarPomodoro(Tarea tarea, Callback<Integer> callback) {
+        hilos.execute(() -> {
+            try {
+                tarea.setPomodorosRealizados(tarea.getPomodorosRealizados() + 1);
+                int filas = dao.actualizar(tarea);
+                principal.post(() -> callback.onExito(filas));
+            } catch (Exception e) {
+                tarea.setPomodorosRealizados(tarea.getPomodorosRealizados() - 1);
+                principal.post(() -> callback.onError("No se pudo guardar el pomodoro"));
+            }
+        });
+    }
+
     public void eliminar(Tarea tarea, Callback<Integer> callback) {
         hilos.execute(() -> {
             try {

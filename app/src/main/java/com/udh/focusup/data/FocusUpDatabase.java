@@ -9,7 +9,7 @@ import androidx.room.RoomDatabase;
 import com.udh.focusup.model.Tarea;
 import com.udh.focusup.model.Usuario;
 
-@Database(entities = {Usuario.class, Tarea.class}, version = 3, exportSchema = false)
+@Database(entities = {Usuario.class, Tarea.class}, version = 4, exportSchema = false)
 public abstract class FocusUpDatabase extends RoomDatabase {
 
     private static volatile FocusUpDatabase instancia;

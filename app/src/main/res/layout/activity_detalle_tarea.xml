@@ -93,10 +93,17 @@
             android:textSize="18sp" />
 
         <Button
-            android:id="@+id/btnCompletar"
+            android:id="@+id/btnPomodoro"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
+            android:text="@string/btn_pomodoro" />
+
+        <Button
+            android:id="@+id/btnCompletar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:text="@string/btn_completar" />
 
         <Button
