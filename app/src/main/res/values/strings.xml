@@ -24,7 +24,7 @@
     <string name="rb_noche">Noche</string>
     <string name="cb_terminos">Acepto los términos y condiciones</string>
     <string name="btn_registrar">Registrar</string>
-    <string name="msg_registro_ok">Cuenta creada</string>
+    <string name="msg_registro_ok">Cuenta creada, ya puedes iniciar sesión</string>
 
     <string-array name="carreras">
         <item>Seleccione</item>
