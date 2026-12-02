@@ -28,7 +28,7 @@ Aplicación Android para organizar las tareas de estudio y trabajar en ellas con
 2. Esperar la sincronización de Gradle.
 3. Elegir un emulador o teléfono con Android 8.0 o superior y pulsar **Run**.
 
-También se puede instalar el APK publicado en la sección **Releases**.
+También se puede instalar el APK publicado en la versión [FocusUp v1.0](https://github.com/SMCJ01/FocusUp/releases/tag/v1.0).
 
 ## Base de datos
 
@@ -60,6 +60,7 @@ En la carpeta `documentacion/`:
 - Informe de Desarrollo y Pruebas
 - Manual de Instalación y Uso
 - `diagramas/`: diagramas UML (fuente `.puml` e imagen `.png`)
+- `hitos-anteriores/`: documentos y bitácoras de los hitos 2 y 3
 
 ## Capturas
 
